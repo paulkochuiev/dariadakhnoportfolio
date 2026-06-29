@@ -1,0 +1,21 @@
+.cloud {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px 14px;
+  padding-bottom: 8px;
+}
+
+.pill {
+  border: 1px solid var(--ink);
+  border-radius: var(--radius-pill);
+  padding: 12px 22px;
+  font-size: clamp(15px, 1.5vw, 19px);
+  white-space: nowrap;
+}
+
+@media (max-width: 760px) {
+  /* drop the scattered offsets on small screens */
+  .pill {
+    margin-left: 0 !important;
+  }
+}
