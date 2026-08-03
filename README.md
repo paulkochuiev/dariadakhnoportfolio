@@ -54,4 +54,7 @@ slots; the current design has one slot holding the real logo).
 
 This is a client-side SPA using `BrowserRouter`, so the host must rewrite unknown
 paths to `index.html` — otherwise a direct hit or refresh on `/projects` 404s.
-`vite dev` and `vite preview` already do this locally.
+`vite dev` and `vite preview` already do this locally; `vercel.json` handles it on
+Vercel. On any other host you need the equivalent rewrite rule.
+
+Vercel auto-detects the Vite preset — build `npm run build`, output `dist`.
