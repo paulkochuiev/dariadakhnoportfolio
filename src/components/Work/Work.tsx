@@ -1,15 +1,8 @@
 import { Link } from 'react-router-dom'
 import { work } from '../../data/work'
-import type { BrandMark } from '../../types'
 import { ImageSlot } from '../ImageSlot/ImageSlot'
 import { Section } from '../Section/Section'
-import { GroweMark, SelzyMark } from './marks'
 import styles from './Work.module.css'
-
-const marks: Record<BrandMark, () => React.ReactElement> = {
-  growe: GroweMark,
-  selzy: SelzyMark,
-}
 
 export function Work() {
   return (
@@ -22,39 +15,36 @@ export function Work() {
       }
     >
       <div className={styles.grid}>
-        {work.map((place) => {
-          const Mark = place.mark ? marks[place.mark] : null
+        {work.map((place) => (
+          <a
+            key={place.name}
+            className={styles.card}
+            href={place.href}
+            target="_blank"
+            rel="noreferrer"
+            aria-label={place.name}
+          >
+            <div className={styles.media}>
+              <div
+                className={`${styles.layer} ${place.logoBackground ? styles.logo : ''}`}
+                style={
+                  place.logoBackground
+                    ? { background: place.logoBackground }
+                    : undefined
+                }
+              >
+                <ImageSlot image={place.image} className={styles.fill} />
+              </div>
 
-          return (
-            <a
-              key={place.name}
-              className={styles.card}
-              href={place.href}
-              target="_blank"
-              rel="noreferrer"
-              aria-label={place.name}
-            >
-              {Mark ? (
-                <div className={`${styles.images} ${styles[place.mark!]}`}>
-                  <Mark />
-                </div>
-              ) : (
-                <div className={styles.images}>
-                  {place.images.map((image) => (
-                    <ImageSlot
-                      key={image.label}
-                      image={image}
-                      className={styles.image}
-                    />
-                  ))}
-                </div>
-              )}
+              <div className={`${styles.layer} ${styles.onHover}`}>
+                <ImageSlot image={place.hoverImage} className={styles.fill} />
+              </div>
+            </div>
 
-              <span className={styles.name}>{place.name}</span>
-              <p className={styles.blurb}>{place.blurb}</p>
-            </a>
-          )
-        })}
+            <span className={styles.name}>{place.name}</span>
+            <p className={styles.blurb}>{place.blurb}</p>
+          </a>
+        ))}
       </div>
     </Section>
   )

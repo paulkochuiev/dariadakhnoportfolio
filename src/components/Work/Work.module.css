@@ -22,63 +22,68 @@
   color: var(--ink);
 }
 
-.images {
-  display: flex;
-  gap: 5px;
+/* Two stacked layers; hover swaps which one is visible. */
+.media {
+  position: relative;
   height: clamp(150px, 17vw, 212px);
   margin-bottom: 13px;
+  overflow: hidden;
 }
 
-.image {
-  flex: 1;
+.layer {
+  position: absolute;
+  inset: 0;
+  /* Instant swap, matching the name below — no fade. */
+  transition: none;
+}
+
+.fill {
   height: 100%;
 }
 
-/* Brand wordmarks: colour comes from `color`, so :hover can swap it. */
-.growe,
-.selzy {
+/* Brand wordmarks sit on their own backdrop and must not be cropped. */
+.logo {
+  display: flex;
   align-items: center;
   justify-content: center;
   padding: clamp(14px, 2vw, 26px);
 }
 
-.growe svg,
-.selzy svg {
-  width: 100%;
-  height: auto;
-  max-height: 100%;
+/* Capped so a square mark (Proove) doesn't tower over the wide wordmarks. */
+.logo .fill {
+  object-fit: contain;
+  background: none;
+  max-height: 58%;
 }
 
-.growe {
-  background: #000;
-  color: #00ff14;
+.onHover {
+  opacity: 0;
 }
 
-/* Chip grey, not white — a white block would vanish into the page. */
-.selzy {
-  background: var(--chip);
-  color: #3b1b67;
+.card:hover .layer {
+  opacity: 0;
 }
 
-/* Deliberate snap, no fade. */
-.card:hover .growe,
-.card:hover .selzy {
-  color: var(--accent);
+.card:hover .onHover {
+  opacity: 1;
+}
+
+/* Inverts on hover rather than tinting — same instant timing as the image. */
+.name {
+  display: inline-block;
+  padding: 2px 6px;
+  margin: 0 0 9px -6px;
+  font-size: clamp(15px, 1.5vw, 19px);
+  color: var(--ink);
+  background: transparent;
+  text-decoration: underline;
+  text-underline-offset: 3px;
   transition: none;
 }
 
-.name {
-  display: inline-block;
-  font-size: clamp(15px, 1.5vw, 19px);
-  color: var(--ink);
-  text-decoration: underline;
-  text-underline-offset: 3px;
-  margin-bottom: 11px;
-  transition: color 0.2s ease;
-}
-
 .card:hover .name {
-  color: var(--accent);
+  color: var(--bg);
+  background: var(--ink);
 }
 
 .blurb {
