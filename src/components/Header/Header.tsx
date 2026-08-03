@@ -1,26 +1,32 @@
+import { NavLink } from 'react-router-dom'
 import { profile } from '../../data/profile'
 import styles from './Header.module.css'
+
+const links = [
+  { label: 'me', to: '/' },
+  { label: 'projects', to: '/projects' },
+]
 
 export function Header() {
   return (
     <header className={styles.header}>
-      <div className="shell">
-        <div className={styles.bar}>
-          <span className={styles.name}>{profile.name}</span>
-          <nav className={styles.nav}>
-            {profile.nav.map((item) => (
-              <a
-                key={item.label}
-                href={item.href}
-                className={`${styles.link} ${item.active ? styles.active : ''}`}
-              >
-                {item.label}
-              </a>
-            ))}
-          </nav>
-        </div>
-        <hr className={styles.rule} />
-      </div>
+      <NavLink to="/" className={styles.wordmark}>
+        {profile.name}
+      </NavLink>
+      <nav className={styles.nav}>
+        {links.map((link) => (
+          <NavLink
+            key={link.label}
+            to={link.to}
+            end
+            className={({ isActive }) =>
+              isActive ? `${styles.link} ${styles.active}` : styles.link
+            }
+          >
+            {link.label}
+          </NavLink>
+        ))}
+      </nav>
     </header>
   )
 }

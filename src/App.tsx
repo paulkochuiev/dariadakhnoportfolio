@@ -1,20 +1,31 @@
+import { useEffect } from 'react'
+import { Route, Routes, useLocation } from 'react-router-dom'
+import { Footer } from './components/Footer/Footer'
 import { Header } from './components/Header/Header'
-import { Intro } from './components/Intro/Intro'
-import { Skills } from './components/Skills/Skills'
-import { PersonalStuff } from './components/PersonalStuff/PersonalStuff'
-import { GetInTouch } from './components/GetInTouch/GetInTouch'
+import { MePage } from './pages/MePage'
+import { ProjectsPage } from './pages/ProjectsPage'
+
+function ScrollToTop() {
+  const { pathname } = useLocation()
+
+  useEffect(() => {
+    window.scrollTo({ top: 0 })
+  }, [pathname])
+
+  return null
+}
 
 function App() {
   return (
-    <>
+    <div className="shell">
+      <ScrollToTop />
       <Header />
-      <main>
-        <Intro />
-        <Skills />
-        <PersonalStuff />
-        <GetInTouch />
-      </main>
-    </>
+      <Routes>
+        <Route path="/" element={<MePage />} />
+        <Route path="/projects" element={<ProjectsPage />} />
+      </Routes>
+      <Footer />
+    </div>
   )
 }
 

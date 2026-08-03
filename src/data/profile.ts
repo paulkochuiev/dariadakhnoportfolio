@@ -1,75 +1,81 @@
 import type { Profile } from '../types'
 
-// All page content lives here so copy can be edited in one place.
-// Items marked `placeholder: true` are drafts to confirm/replace with Daria.
+// All page copy lives here so it can be edited in one place.
 export const profile: Profile = {
   name: 'daria dakhno',
 
-  nav: [
-    { label: 'me', href: '#', active: true },
-    { label: 'projects', href: '#' }, // projects page comes later
-  ],
+  intro:
+    'Hi! I’m a senior graphic designer with 7+ years of experience in brand identity, marketing design, and motion. I create complete visual systems — from concept to execution — across digital, print, and animated formats.',
 
-  intro: [
-    "Hi! I'm a senior graphic designer with 7+ years in brand",
-    'identity, marketing design and motion. I create complete',
-    'visual systems — from concept to execution — across',
-    'digital, print and animation, combining strategy and craft',
-    'to build recognition, emotion and measurable growth.',
-  ],
+  portrait: { label: 'Daria Dakhno', src: '/portrait.jpg' },
 
-  portrait: {
-    src: '/portrait.jpg',
-    alt: 'Daria Dakhno',
-  },
-
-  // Extra photos that fade in on hover, clustered below the portrait.
-  // No src yet -> shown as placeholder boxes; add real photos later.
-  introGallery: [
-    { top: 348, right: 332, width: 230, height: 150 },
-    { top: 250, right: 372, width: 170, height: 222 },
-    { top: 440, right: 150, width: 250, height: 165 },
-    { top: 402, right: 64, width: 188, height: 150 },
+  // Reveal on hover over each tile. Add `src` to swap a real GIF in for the placeholder.
+  heroTiles: [
+    { label: 'gif 01' },
+    { label: 'gif 02' },
+    { label: 'gif 03' },
+    { label: 'gif 04' },
   ],
 
   whatIDo: [
-    'Brand identity',
-    'Guidelines & design systems',
-    'Marketing creatives',
-    'Social media design',
-    'Motion & GIF',
-    'Commercial illustration',
-    'Packaging',
-    'Landing pages',
-    'Presentations',
-    'Art direction',
+    [
+      'Brand & Identity',
+      'Marketing Design',
+      'Motion Graphics',
+      'Commercial Illustration',
+      'Design Systems',
+    ],
+    ['Graphic Design', 'Digital Marketing', 'UX/UI', 'Prototyping', 'Figma'],
   ],
 
   howIWork: [
-    'I start from strategy and clear positioning, then design.',
-    'I build complete systems — from concept to execution.',
-    'I localize work across markets (EU & LATAM experience).',
-    'I design for measurable growth: recognition, engagement, retention.',
-    'I adapt fast and plug into new teams and processes with ease.',
-    'I value clear, constructive feedback — it helps everyone grow.',
+    'I build complete visual systems, from concept to execution',
+    'I combine a strategic mindset with refined visual craft',
+    'I design across digital, print, and animated formats',
+    'I localize and adapt identities for EU and LATAM markets',
+    'I care about recognition, emotion, and measurable growth',
+    'I move fast from campaigns to landing pages, social, and motion',
+    'I quickly learn tools I don’t know yet',
+    'I work with AI generation for video and motion',
   ],
 
-  pills: [
-    { label: 'Based in Warsaw', offset: 0 },
-    { label: 'Originally from Odessa', offset: 120 },
-    { label: 'Bachelor’s degree in Law', offset: 40 },
-    { label: 'English · Russian · Ukrainian', offset: 220 },
-    { label: '7+ years in design', offset: 80 },
-    { label: 'Commercial illustration grad', offset: 300 },
-    { label: 'Cinema lover', offset: 60, placeholder: true },
-    { label: 'Traveler', offset: 260, placeholder: true },
-    { label: 'Cat person 🐱', offset: 140, placeholder: true },
+  personal: [
+    { label: 'Based in Warsaw, Poland', marginTop: 9, marginLeft: 0 },
+    { label: '7+ years in design', marginTop: 24, marginLeft: -10 },
+    { label: 'English: full professional', marginTop: 2, marginLeft: 24 },
+    { label: 'Russian & Ukrainian: native', marginTop: 19, marginLeft: -18 },
+    { label: 'Bachelor in Law', marginTop: 34, marginLeft: 10 },
+    { label: 'Commercial Illustration', marginTop: 10, marginLeft: -24 },
+    { label: 'Motion & illustration', marginTop: 28, marginLeft: 30 },
+    { label: 'Fashion-bag genius — guesses any brand', marginTop: 5, marginLeft: -14 },
+    { label: 'Coffee before pixels', marginTop: 23, marginLeft: 18 },
+    { label: 'Remote / hybrid', marginTop: 38, marginLeft: -20 },
   ],
 
   contacts: [
-    { label: 'LinkedIn', href: 'https://www.linkedin.com/in/dariadakhno/' },
-    { label: 'Behance', href: '#' }, // add real link
-    { label: 'Instagram', href: '#' }, // add real link
-    { label: 'hello@dariadakhno.com', href: 'mailto:hello@dariadakhno.com' }, // placeholder email
+    {
+      label: 'LinkedIn',
+      href: 'https://www.linkedin.com/in/dariadakhno/',
+      hoverBg: '#1a45ff',
+    },
+    {
+      label: 'Behance',
+      href: 'https://www.behance.net/dariadakhno',
+      hoverBg: '#00bcd4',
+    },
+    {
+      label: 'daria1dahno@gmail.com',
+      href: 'mailto:daria1dahno@gmail.com',
+      hoverBg: '#ffd60a',
+      hoverFg: '#000',
+    },
+    {
+      label: 'Download CV',
+      href: '/Daria_Dakhno_CV.pdf',
+      hoverBg: '#00c853',
+      download: true,
+    },
   ],
+
+  phone: { label: '+48 572 647 461', href: 'tel:+48572647461' },
 }

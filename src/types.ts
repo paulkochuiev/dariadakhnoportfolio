@@ -1,42 +1,73 @@
-export interface NavLink {
+/** An image in the design. Until a real file exists, `label` captions a placeholder box. */
+export interface ImageRef {
   label: string
-  href: string
-  active?: boolean
+  src?: string
 }
 
-export interface Pill {
-  /** Label shown inside the outlined tag. */
+/** A hero hover-reveal tile. Geometry lives in Hero.module.css; only content is data. */
+export interface HeroTile {
   label: string
-  /** Horizontal nudge in px on desktop to scatter the tags. */
-  offset?: number
-  /** Marks placeholder facts to confirm with Daria later. */
-  placeholder?: boolean
+  src?: string
+}
+
+export interface PersonalChip {
+  label: string
+  /** Hand-tuned offsets that scatter the chips into a confetti cluster. */
+  marginTop: number
+  marginLeft: number
 }
 
 export interface Contact {
   label: string
   href: string
-}
-
-export interface GalleryItem {
-  /** Optional image; falls back to a placeholder box until a real photo is added. */
-  src?: string
-  alt?: string
-  /** Absolute position inside the intro (px), anchored to top / right edge. */
-  top: number
-  right: number
-  width: number
-  height: number
+  hoverBg: string
+  /** Only the email chip changes text colour on hover. */
+  hoverFg?: string
+  download?: boolean
 }
 
 export interface Profile {
   name: string
-  nav: NavLink[]
-  intro: string[]
-  portrait: { src: string; alt: string }
-  introGallery: GalleryItem[]
-  whatIDo: string[]
+  intro: string
+  portrait: ImageRef
+  heroTiles: HeroTile[]
+  /** Two side-by-side columns under the "What I Actually Do" label. */
+  whatIDo: [string[], string[]]
   howIWork: string[]
-  pills: Pill[]
+  personal: PersonalChip[]
   contacts: Contact[]
+  phone: { label: string; href: string }
+}
+
+export interface WorkPlace {
+  name: string
+  href: string
+  blurb: string
+  images: ImageRef[]
+}
+
+export interface ProjectTag {
+  label: string
+  hoverBg: string
+}
+
+export interface Project {
+  slug: string
+  /** Single-line form, used by the detail overlay. */
+  title: string
+  /** Two-line form, used by the featured card. */
+  titleLines: [string, string]
+  tags: ProjectTag[]
+  cover: ImageRef
+  slots: ImageRef[]
+}
+
+export interface MosaicItem extends ImageRef {
+  height: number
+}
+
+export interface SkillCategory {
+  label: string
+  color: string
+  skills: string[]
 }

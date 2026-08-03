@@ -1,0 +1,20 @@
+/* Height is always the caller's call: hard-coding it here makes the slot
+   resolve against a stretched grid row instead of its own aspect-ratio. */
+.slot {
+  position: relative;
+  display: block;
+  width: 100%;
+  border-radius: 0;
+  object-fit: cover;
+  background: var(--placeholder);
+  overflow: hidden;
+}
+
+.label {
+  position: absolute;
+  left: 9px;
+  bottom: 7px;
+  font: 10px/1 ui-monospace, SFMono-Regular, Menlo, monospace;
+  letter-spacing: 0.06em;
+  color: rgb(255 255 255 / 0.92);
+}

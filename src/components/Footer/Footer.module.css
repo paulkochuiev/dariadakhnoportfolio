@@ -1,0 +1,72 @@
+.footer {
+  margin-top: clamp(64px, 9vw, 120px);
+}
+
+.head {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  margin-bottom: 28px;
+}
+
+.heading {
+  font-size: clamp(26px, 4.3vw, 46px);
+  font-weight: 400;
+  letter-spacing: -0.03em;
+  line-height: 0.97;
+  white-space: nowrap;
+}
+
+.rule {
+  flex: 1;
+  border-top: 1px solid var(--ink);
+}
+
+.wave {
+  flex: 0 0 auto;
+  font-size: clamp(32px, 5vw, 52px);
+  line-height: 1;
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 13px 18px;
+  font-size: clamp(14px, 1.3vw, 17px);
+}
+
+/* The colour snap on hover is deliberate — no transition. */
+.button {
+  color: #fff;
+  background: var(--ink);
+  border-radius: var(--radius-pill);
+  padding: 7px 54px;
+  transition: none;
+}
+
+.button:hover {
+  background: var(--hover-bg);
+  color: var(--hover-fg);
+}
+
+.phone {
+  color: var(--ink);
+  padding: 14px 6px;
+  margin-left: auto;
+  transition: none;
+}
+
+.phone:hover {
+  color: var(--accent);
+}
+
+@media (max-width: 760px) {
+  .button {
+    padding: 7px 28px;
+  }
+
+  .phone {
+    margin-left: 0;
+  }
+}

@@ -1,45 +1,94 @@
+/* Sits closer to the hero than the other sections. */
+.section {
+  margin-top: clamp(36px, 5vw, 72px);
+}
+
+.mapLink {
+  background: none;
+  border: 0;
+  cursor: pointer;
+  font: inherit;
+  font-size: clamp(13px, 1.2vw, 16px);
+  color: var(--muted);
+  transition: color 0.2s ease;
+}
+
+.mapLink:hover {
+  color: var(--accent);
+}
+
 .grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 40px 48px;
+  gap: 0;
 }
 
 .group {
-  display: grid;
-  grid-template-columns: 140px 1fr;
-  gap: 24px;
-  align-items: start;
+  display: flex;
+  gap: clamp(18px, 2.6vw, 38px);
+  padding: clamp(22px, 2.6vw, 30px) clamp(24px, 4vw, 56px) 0 0;
+}
+
+/* Meets the section rule to form the cross. */
+.divided {
+  padding: clamp(22px, 2.6vw, 30px) 0 0 clamp(24px, 4vw, 56px);
+  border-left: 1px solid var(--ink);
 }
 
 .label {
-  font-size: 15px;
+  flex: 0 0 auto;
+  width: clamp(94px, 10vw, 148px);
   color: var(--muted);
+  font-size: clamp(14px, 1.1vw, 16px);
+  line-height: 1.4;
 }
 
-.lists {
+.labelNarrow {
+  width: clamp(84px, 8vw, 118px);
+}
+
+.columns {
   display: flex;
-  gap: 40px;
   flex-wrap: wrap;
+  gap: clamp(20px, 3.6vw, 50px);
 }
 
 .list {
-  list-style: none;
   display: flex;
   flex-direction: column;
-  gap: 6px;
-  font-size: clamp(16px, 1.4vw, 19px);
+  gap: 1px;
+  list-style: none;
+  font-size: clamp(14px, 1.1vw, 16px);
 }
 
 .list li::before {
-  content: '— ';
+  content: '- ';
 }
 
-@media (max-width: 860px) {
+.nowrap {
+  white-space: nowrap;
+}
+
+.sentences {
+  line-height: 1.32;
+  max-width: 560px;
+}
+
+@media (max-width: 760px) {
   .grid {
     grid-template-columns: 1fr;
   }
+
   .group {
-    grid-template-columns: 1fr;
-    gap: 12px;
+    padding-right: 0;
+  }
+
+  .divided {
+    padding-left: 0;
+    border-left: 0;
+  }
+
+  .nowrap {
+    white-space: normal;
   }
 }

@@ -1,21 +1,37 @@
 .cloud {
   display: flex;
   flex-wrap: wrap;
-  gap: 18px 14px;
-  padding-bottom: 8px;
+  align-items: flex-start;
+  gap: 8px 0;
+  font-size: clamp(14px, 1.3vw, 17px);
+  margin-top: 24px;
 }
 
-.pill {
+.chip {
+  position: relative;
+  z-index: 1;
+  display: inline-block;
   border: 1px solid var(--ink);
   border-radius: var(--radius-pill);
-  padding: 12px 22px;
-  font-size: clamp(15px, 1.5vw, 19px);
+  padding: 10px 19px;
   white-space: nowrap;
+  /* Deliberately slow and floaty, not snappy. */
+  transition: transform 0.55s ease;
+}
+
+.chip:hover {
+  transform: translateY(-16px);
+  z-index: 5;
 }
 
 @media (max-width: 760px) {
-  /* drop the scattered offsets on small screens */
-  .pill {
-    margin-left: 0 !important;
+  .cloud {
+    gap: 8px;
+  }
+
+  /* Neutralise the confetti offsets so the chips stack cleanly. */
+  .chip {
+    margin: 0 !important;
+    white-space: normal;
   }
 }

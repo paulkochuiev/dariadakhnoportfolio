@@ -1,32 +1,54 @@
-# React + TypeScript + Vite
+# Daria Dakhno — portfolio
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Personal design portfolio. Vite + React + TypeScript, CSS Modules, no UI framework.
 
-Currently, two official plugins are available:
-
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
-
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `oxlint-tsgolint` and editing `.oxlintrc.json`:
-
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+```bash
+npm install
+npm run dev      # http://localhost:5173
+npm test         # vitest
+npm run build    # tsc -b && vite build
+npm run lint     # oxlint
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+## Structure
+
+| Path | What's there |
+|---|---|
+| `src/pages/` | The two routes: `MePage` (`/`) and `ProjectsPage` (`/projects`) |
+| `src/components/` | One folder per component, each with its `.module.css` |
+| `src/data/` | All copy and content — edit here, not in components |
+| `src/hooks/useDialog.ts` | Escape / focus-trap / scroll-lock shared by both overlays |
+| `src/types.ts` | Shapes for the data files |
+
+Content lives in `src/data/`: `profile.ts` (bio, skills, personal chips, contacts),
+`work.ts` (the six company cards), `projects.ts` (featured projects + mosaic),
+`skillMap.ts` (the skill-map modal).
+
+## Images
+
+Most image slots are still placeholders. `ImageSlot` renders a real `<img>` when the
+data entry has a `src`, and a labelled grey box when it doesn't — so adding a real
+image is a one-line change in the relevant data file:
+
+```ts
+{ label: 'selzy cover', src: '/selzy-cover.jpg' }   // drop the file in public/
+```
+
+Real assets so far: `public/portrait.jpg`, `public/growe-logo.png`,
+`public/Daria_Dakhno_CV.pdf`.
+
+The four hero hover-reveal tiles (`profile.heroTiles`) show animated gradient
+placeholders until each gets a `src` pointing at a real GIF.
+
+## Design reference
+
+Built from the handoff in `design_handoff_portfolio/` — `Daria Dakhno.dc.html` is the
+authoritative source for spacing, type and colour values. Note the bundled
+`standalone.html` is an older revision (it shows the Growe card with two placeholder
+slots; the current design has one slot holding the real logo).
+
+## Deploying
+
+This is a client-side SPA using `BrowserRouter`, so the host must rewrite unknown
+paths to `index.html` — otherwise a direct hit or refresh on `/projects` 404s.
+`vite dev` and `vite preview` already do this locally.

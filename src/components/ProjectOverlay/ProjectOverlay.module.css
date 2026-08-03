@@ -1,0 +1,79 @@
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: var(--bg);
+  overflow-y: auto;
+}
+
+.bar {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background: var(--bg);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding: 16px clamp(16px, 3.4vw, 40px);
+  border-bottom: 1px solid var(--ink);
+}
+
+.barTitle {
+  font-size: clamp(15px, 1.7vw, 20px);
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+
+.close {
+  background: none;
+  border: 0;
+  cursor: pointer;
+  font: inherit;
+  font-size: 30px;
+  line-height: 1;
+  padding: 0 4px;
+  color: var(--ink);
+}
+
+.close:hover {
+  color: var(--accent);
+}
+
+.body {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: clamp(30px, 5vw, 72px) clamp(16px, 3.4vw, 40px) 120px;
+}
+
+.title {
+  margin: 0 0 18px;
+  font-size: clamp(30px, 5vw, 58px);
+  font-weight: 400;
+  letter-spacing: -0.03em;
+  line-height: 1.02;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin-bottom: clamp(26px, 4vw, 44px);
+  font-size: clamp(13px, 1.2vw, 15px);
+}
+
+.tag {
+  background: var(--chip);
+  border-radius: var(--radius-pill);
+  padding: 7px 16px;
+}
+
+.cover {
+  aspect-ratio: 16 / 10;
+  margin-bottom: 14px;
+}
+
+.slot {
+  height: clamp(300px, 46vw, 560px);
+  margin-bottom: 14px;
+}
