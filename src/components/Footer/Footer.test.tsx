@@ -14,11 +14,15 @@ describe('Footer', () => {
     }
   })
 
-  it('offers the CV as a download', () => {
+  it('downloads the CV under its full filename', () => {
     render(<Footer />)
 
     const cv = screen.getByRole('link', { name: 'Download CV' })
-    expect(cv).toHaveAttribute('href', '/Daria_Dakhno_CV.pdf')
+    // The saved filename comes from the URL, so the path is the contract.
+    expect(cv).toHaveAttribute(
+      'href',
+      '/Daria_Dakhno_Senior_Graphic_Marketing_Designer.pdf',
+    )
     expect(cv).toHaveAttribute('download')
   })
 

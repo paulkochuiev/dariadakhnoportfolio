@@ -71,7 +71,7 @@ export const profile: Profile = {
     },
     {
       label: 'Download CV',
-      href: '/Daria_Dakhno_CV.pdf',
+      href: '/Daria_Dakhno_Senior_Graphic_Marketing_Designer.pdf',
       hoverBg: '#00c853',
       download: true,
     },
