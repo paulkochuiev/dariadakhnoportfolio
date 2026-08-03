@@ -2,14 +2,38 @@
   display: flex;
   flex-wrap: wrap;
   align-items: flex-start;
+  /* Spread each row across the full width so the right edge isn't ragged;
+     the per-chip offsets still give it the scattered confetti feel. */
+  justify-content: space-between;
   gap: 8px 0;
   font-size: clamp(14px, 1.3vw, 17px);
   margin-top: 24px;
 }
 
-.chip {
+/* Outer element owns the drift. Keeping it off .chip leaves that element's
+   transform free for the hover lift — an animation would otherwise win. */
+.float {
+  display: inline-block;
   position: relative;
   z-index: 1;
+  animation: chipFloat 7s ease-in-out infinite;
+}
+
+.float:hover {
+  z-index: 5;
+}
+
+@keyframes chipFloat {
+  0%,
+  100% {
+    transform: translateY(-3px);
+  }
+  50% {
+    transform: translateY(3px);
+  }
+}
+
+.chip {
   display: inline-block;
   border: 1px solid var(--ink);
   border-radius: var(--radius-pill);
@@ -21,17 +45,20 @@
 
 .chip:hover {
   transform: translateY(-16px);
-  z-index: 5;
 }
 
 @media (max-width: 760px) {
   .cloud {
+    justify-content: flex-start;
     gap: 8px;
   }
 
   /* Neutralise the confetti offsets so the chips stack cleanly. */
-  .chip {
+  .float {
     margin: 0 !important;
+  }
+
+  .chip {
     white-space: normal;
   }
 }

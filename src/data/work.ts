@@ -35,7 +35,7 @@ export const work: WorkPlace[] = [
     href: 'https://proove.com.ua',
     blurb:
       'Gadget accessories. Launched the Proove sub-brand: packaging, advertising, photoshoots, and sticker packs. (2020–2021)',
-    image: { label: 'Ncase — Proove', src: '/proove-logo.svg' },
+    image: { label: 'Ncase — Proove', src: '/ncase-logo.svg' },
     logoBackground: '#ededed',
     hoverImage: { label: 'proove packaging' },
   },

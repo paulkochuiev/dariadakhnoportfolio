@@ -49,7 +49,8 @@ export const profile: Profile = {
     { label: 'Motion & illustration', marginTop: 28, marginLeft: 30 },
     { label: 'Fashion-bag genius — guesses any brand', marginTop: 5, marginLeft: -14 },
     { label: 'Coffee before pixels', marginTop: 23, marginLeft: 18 },
-    { label: 'Remote / hybrid', marginTop: 38, marginLeft: -20 },
+    { label: 'Loves borscht (no meat)', marginTop: 12, marginLeft: -16 },
+    { label: 'Remote / hybrid', marginTop: 38, marginLeft: 26 },
   ],
 
   contacts: [

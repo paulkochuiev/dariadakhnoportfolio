@@ -6,13 +6,19 @@ export function PersonalStuff() {
   return (
     <Section title="personal stuff">
       <div className={styles.cloud}>
-        {profile.personal.map((chip) => (
+        {profile.personal.map((chip, i) => (
           <span
             key={chip.label}
-            className={styles.chip}
-            style={{ marginTop: chip.marginTop, marginLeft: chip.marginLeft }}
+            className={styles.float}
+            style={{
+              marginTop: chip.marginTop,
+              marginLeft: chip.marginLeft,
+              // Negative delay starts each chip mid-cycle, so they drift
+              // out of step instead of bobbing in unison.
+              animationDelay: `${-i * 0.9}s`,
+            }}
           >
-            {chip.label}
+            <span className={styles.chip}>{chip.label}</span>
           </span>
         ))}
       </div>
