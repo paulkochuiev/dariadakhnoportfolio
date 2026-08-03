@@ -39,10 +39,15 @@ export interface Profile {
   phone: { label: string; href: string }
 }
 
+/** Companies whose real wordmark we have; the rest fall back to image slots. */
+export type BrandMark = 'growe' | 'selzy'
+
 export interface WorkPlace {
   name: string
   href: string
   blurb: string
+  /** Renders the brand wordmark instead of `images` when set. */
+  mark?: BrandMark
   images: ImageRef[]
 }
 

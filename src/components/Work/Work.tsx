@@ -1,8 +1,15 @@
 import { Link } from 'react-router-dom'
 import { work } from '../../data/work'
+import type { BrandMark } from '../../types'
 import { ImageSlot } from '../ImageSlot/ImageSlot'
 import { Section } from '../Section/Section'
+import { GroweMark, SelzyMark } from './marks'
 import styles from './Work.module.css'
+
+const marks: Record<BrandMark, () => React.ReactElement> = {
+  growe: GroweMark,
+  selzy: SelzyMark,
+}
 
 export function Work() {
   return (
@@ -15,24 +22,39 @@ export function Work() {
       }
     >
       <div className={styles.grid}>
-        {work.map((place) => (
-          <div key={place.name}>
-            <div className={styles.images}>
-              {place.images.map((image) => (
-                <ImageSlot key={image.label} image={image} className={styles.image} />
-              ))}
-            </div>
+        {work.map((place) => {
+          const Mark = place.mark ? marks[place.mark] : null
+
+          return (
             <a
-              className={styles.name}
+              key={place.name}
+              className={styles.card}
               href={place.href}
               target="_blank"
               rel="noreferrer"
+              aria-label={place.name}
             >
-              {place.name}
+              {Mark ? (
+                <div className={`${styles.images} ${styles[place.mark!]}`}>
+                  <Mark />
+                </div>
+              ) : (
+                <div className={styles.images}>
+                  {place.images.map((image) => (
+                    <ImageSlot
+                      key={image.label}
+                      image={image}
+                      className={styles.image}
+                    />
+                  ))}
+                </div>
+              )}
+
+              <span className={styles.name}>{place.name}</span>
+              <p className={styles.blurb}>{place.blurb}</p>
             </a>
-            <p className={styles.blurb}>{place.blurb}</p>
-          </div>
-        ))}
+          )
+        })}
       </div>
     </Section>
   )

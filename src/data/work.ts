@@ -6,14 +6,16 @@ export const work: WorkPlace[] = [
     href: 'https://growe.com',
     blurb:
       'Global creative and marketing agency. As senior graphic & marketing designer I work on brand strategy and visual communication across the product. (Jun 2024 — now)',
-    images: [{ label: 'Growe logo', src: '/growe-logo.png' }],
+    mark: 'growe',
+    images: [],
   },
   {
     name: 'Selzy',
     href: 'https://selzy.com',
     blurb:
       'Email-marketing platform. Built the full visual system for a new product and localized social media for the EU and LATAM markets. (2022–2024)',
-    images: [{ label: 'selzy' }],
+    mark: 'selzy',
+    images: [],
   },
   {
     name: 'UniSender',

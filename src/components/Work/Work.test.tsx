@@ -18,6 +18,20 @@ describe('Work', () => {
     }
   })
 
+  it('makes the whole card one link, so the image is clickable too', () => {
+    render(
+      <MemoryRouter>
+        <Work />
+      </MemoryRouter>,
+    )
+
+    for (const place of work) {
+      const card = screen.getByRole('link', { name: place.name })
+      // Blurb and image sit inside the same anchor as the company name.
+      expect(card).toHaveTextContent(place.blurb)
+    }
+  })
+
   it('sends the heading action through to the projects page', () => {
     render(
       <MemoryRouter>
