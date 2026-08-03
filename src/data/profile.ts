@@ -3,7 +3,7 @@ import type { Profile } from '../types'
 // All page content lives here so copy can be edited in one place.
 // Items marked `placeholder: true` are drafts to confirm/replace with Daria.
 export const profile: Profile = {
-  name: 'Daria Dakhno',
+  name: 'daria dakhno',
 
   nav: [
     { label: 'me', href: '#', active: true },
@@ -22,6 +22,15 @@ export const profile: Profile = {
     src: '/portrait.jpg',
     alt: 'Daria Dakhno',
   },
+
+  // Extra photos that fade in on hover, clustered below the portrait.
+  // No src yet -> shown as placeholder boxes; add real photos later.
+  introGallery: [
+    { top: 348, right: 332, width: 230, height: 150 },
+    { top: 250, right: 372, width: 170, height: 222 },
+    { top: 440, right: 150, width: 250, height: 165 },
+    { top: 402, right: 64, width: 188, height: 150 },
+  ],
 
   whatIDo: [
     'Brand identity',

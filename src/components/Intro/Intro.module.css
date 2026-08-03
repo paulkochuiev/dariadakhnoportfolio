@@ -1,16 +1,17 @@
 .intro {
-  display: grid;
-  grid-template-columns: 1fr 360px;
-  gap: 48px;
-  align-items: start;
+  position: relative;
   padding: 44px 0 8px;
+  min-height: 640px;
 }
 
 .text {
-  font-size: clamp(28px, 4vw, 52px);
-  font-weight: 500;
-  letter-spacing: -0.015em;
-  line-height: 1.12;
+  max-width: 66%;
+  font-size: 30px;
+  font-weight: 400;
+  font-variation-settings: 'wght' 500;
+  letter-spacing: -0.9px;
+  color: var(--ink);
+  line-height: 41px;
 }
 
 .text span {
@@ -18,19 +19,61 @@
 }
 
 .portrait {
-  width: 100%;
-  aspect-ratio: 3 / 4;
+  position: absolute;
+  top: 44px;
+  right: 0;
+  width: 300px;
+  aspect-ratio: 300 / 373;
   object-fit: cover;
   background: #cdd2cf;
 }
 
+/* photos that fade in on hover, clustered below the portrait */
+.thumb {
+  position: absolute;
+  display: block;
+  object-fit: cover;
+  background: #cdd2cf;
+  opacity: 0;
+  transition: opacity 0.5s ease;
+  pointer-events: none;
+}
+
+.thumb:nth-child(3) {
+  transition-delay: 0s;
+}
+.thumb:nth-child(4) {
+  transition-delay: 0.06s;
+}
+.thumb:nth-child(5) {
+  transition-delay: 0.12s;
+}
+.thumb:nth-child(6) {
+  transition-delay: 0.18s;
+}
+
+.intro:hover .thumb {
+  opacity: 1;
+}
+
 @media (max-width: 860px) {
   .intro {
-    grid-template-columns: 1fr;
-    gap: 28px;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    min-height: auto;
+    padding: 28px 0 8px;
+  }
+  .text {
+    max-width: none;
+    order: 1;
   }
   .portrait {
-    max-width: 300px;
-    order: -1;
+    position: static;
+    width: 300px;
+    max-width: 100%;
+  }
+  .thumb {
+    display: none;
   }
 }

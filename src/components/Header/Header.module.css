@@ -9,32 +9,37 @@
   display: flex;
   justify-content: space-between;
   align-items: baseline;
-  padding: 20px 0 12px;
+  padding: 16px 0 4px;
 }
 
 .name {
-  font-size: clamp(20px, 2.4vw, 28px);
-  font-weight: 600;
-  letter-spacing: -0.01em;
+  font-size: 20px;
+  line-height: 30px;
+  font-weight: 400;
+  font-variation-settings: 'wght' 500;
+  letter-spacing: -0.5px;
 }
 
 .nav {
   display: flex;
-  gap: 36px;
+  gap: 44px;
 }
 
 .link {
-  font-size: clamp(18px, 2.2vw, 26px);
-  font-weight: 500;
-  color: var(--muted);
+  font-size: 20px;
+  line-height: 30px;
+  font-weight: 400;
+  font-variation-settings: 'wght' 500;
+  letter-spacing: -0.5px;
+  color: var(--ink);
 }
 
 .link:hover {
-  color: var(--ink);
+  color: var(--accent);
 }
 
 .active {
-  color: var(--ink);
+  color: var(--accent);
 }
 
 .rule {
