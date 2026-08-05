@@ -8,11 +8,18 @@
   color: var(--accent);
 }
 
+/* Six companies, laid out as two fixed rows of three. */
 .grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  grid-template-columns: repeat(3, 1fr);
   gap: clamp(26px, 3vw, 38px) clamp(18px, 1.9vw, 26px);
   margin-top: 28px;
+}
+
+@media (max-width: 760px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
 }
 
 /* The whole card is the link — image, name and blurb all click through. */
@@ -22,7 +29,6 @@
   color: var(--ink);
 }
 
-/* Two stacked layers; hover swaps which one is visible. */
 .media {
   position: relative;
   height: clamp(150px, 17vw, 212px);
@@ -33,8 +39,6 @@
 .layer {
   position: absolute;
   inset: 0;
-  /* Instant swap, matching the name below — no fade. */
-  transition: none;
 }
 
 .fill {
@@ -49,23 +53,12 @@
   padding: clamp(14px, 2vw, 26px);
 }
 
-/* Capped so a square mark (Proove) doesn't tower over the wide wordmarks. */
+/* Capped on both axes so wide wordmarks and square marks shrink together. */
 .logo .fill {
   object-fit: contain;
   background: none;
-  max-height: 58%;
-}
-
-.onHover {
-  opacity: 0;
-}
-
-.card:hover .layer {
-  opacity: 0;
-}
-
-.card:hover .onHover {
-  opacity: 1;
+  max-height: calc(46% * var(--logo-scale, 1));
+  max-width: calc(80% * var(--logo-scale, 1));
 }
 
 /* Inverts on hover rather than tinting — same instant timing as the image. */

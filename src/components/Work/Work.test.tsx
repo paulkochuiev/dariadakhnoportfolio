@@ -32,6 +32,23 @@ describe('Work', () => {
     }
   })
 
+  it('fills exactly two rows of three cards', () => {
+    expect(work).toHaveLength(6)
+  })
+
+  it('lists Growe Talents and no longer lists Solidarity in Action', () => {
+    render(
+      <MemoryRouter>
+        <Work />
+      </MemoryRouter>,
+    )
+
+    expect(screen.getByRole('link', { name: 'Growe Talents' })).toBeInTheDocument()
+    expect(
+      screen.queryByRole('link', { name: 'Solidarity in Action' }),
+    ).not.toBeInTheDocument()
+  })
+
   it('sends the heading action through to the projects page', () => {
     render(
       <MemoryRouter>

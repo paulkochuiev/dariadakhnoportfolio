@@ -2,6 +2,86 @@ import type { MosaicItem, Project } from '../types'
 
 export const projects: Project[] = [
   {
+    slug: 'fem',
+    title: 'FEM. International leadership program.',
+    titleLines: ['FEM.', 'International leadership program.'],
+    tags: [
+      { label: 'Brand Identity', hoverBg: '#5957e2' },
+      { label: 'Art Direction', hoverBg: '#fe6da4' },
+      { label: 'Merch Design', hoverBg: '#2a6fdb' },
+    ],
+    cover: { label: 'FEM', src: '/fem/11.webp' },
+    coverHover: { label: 'FEM logo', src: '/fem/13.webp' },
+    about: [
+      'FEM is an international leadership program designed for teenage girls aged 13–17. It provides a safe and inspiring space where young girls can develop leadership qualities, connect with peers worldwide, and become active participants in global society.',
+    ],
+    slots: Array.from({ length: 13 }, (_, i) => ({
+      label: `FEM slide ${i + 1}`,
+      src: `/fem/${i + 1}.webp`,
+    })),
+  },
+  {
+    slug: 'borsch-market',
+    title: 'Borsch Market. Local farm shop.',
+    titleLines: ['Borsch Market.', 'Local farm shop.'],
+    tags: [
+      { label: 'Brand Identity', hoverBg: '#1f7a45' },
+      { label: 'Illustration', hoverBg: '#e2452b' },
+      { label: 'Merch Design', hoverBg: '#6b6fd0' },
+    ],
+    cover: { label: 'Borsch Market', src: '/borsch/cover.jpg' },
+    coverHover: { label: 'Borsch Market outdoor ads', src: '/borsch/5.jpg' },
+    about: [
+      'What is a Borsch Market? It’s a local shop with local farm products! Our goal was not only to refresh the external appearance of brand but also to create a recognizable and appealing identity that reflects the values of store and attracts new customers.',
+    ],
+    // Mixed formats: the animated slides stay GIF, the stills are JPEG.
+    slots: [
+      { label: 'Borsch Market slide 1', src: '/borsch/1.gif' },
+      { label: 'Borsch Market slide 2', src: '/borsch/2.gif' },
+      { label: 'Borsch Market slide 3', src: '/borsch/3.jpg' },
+      { label: 'Borsch Market slide 4', src: '/borsch/4.gif' },
+      { label: 'Borsch Market slide 5', src: '/borsch/5.jpg' },
+      { label: 'Borsch Market slide 6', src: '/borsch/6.jpg' },
+      { label: 'Borsch Market slide 7', src: '/borsch/7.jpg' },
+      { label: 'Borsch Market slide 8', src: '/borsch/8.jpg' },
+      { label: 'Borsch Market slide 9', src: '/borsch/9.jpg' },
+      { label: 'Borsch Market slide 10', src: '/borsch/10.gif' },
+    ],
+  },
+  {
+    slug: 'we-people',
+    title: 'We People. Internal podcast.',
+    titleLines: ['We People.', 'Internal podcast.'],
+    tags: [
+      { label: 'Concept', hoverBg: '#7d5cf5' },
+      { label: 'Art Direction', hoverBg: '#ff1fa8' },
+      { label: 'Brand Identity', hoverBg: '#2b2be8' },
+      { label: 'Visual System', hoverBg: '#7d5cf5' },
+      { label: 'Cover Design', hoverBg: '#ff1fa8' },
+      { label: 'Promotional Assets', hoverBg: '#2b2be8' },
+    ],
+    cover: { label: 'We People', src: '/wepeople/1.jpg' },
+    coverHover: { label: 'We People merch', src: '/wepeople/10.jpg' },
+    about: [
+      'Visual identity for We People, an internal podcast where colleagues share their passions and personal stories beyond their job titles.',
+      'A bold, approachable look built on digital collage — vibrant colors, playful stickers, layered graphics. A simple speech-bubble logo keeps the system scalable across episode covers, promo materials, and internal comms.',
+    ],
+    // Slides 2, 4, 6 and 9 are animated; slide 9 has its GIF composited in place.
+    slots: [
+      { label: 'We People slide 1', src: '/wepeople/1.jpg' },
+      { label: 'We People slide 2', src: '/wepeople/2.mp4' },
+      { label: 'We People slide 3', src: '/wepeople/3.jpg' },
+      { label: 'We People slide 4', src: '/wepeople/4.mp4' },
+      { label: 'We People slide 5', src: '/wepeople/5.jpg' },
+      { label: 'We People slide 6', src: '/wepeople/6.mp4' },
+      { label: 'We People slide 7', src: '/wepeople/7.jpg' },
+      { label: 'We People slide 8', src: '/wepeople/8.jpg' },
+      { label: 'We People slide 9', src: '/wepeople/9.mp4' },
+      { label: 'We People slide 10', src: '/wepeople/10.jpg' },
+      { label: 'We People slide 11', src: '/wepeople/11.jpg' },
+    ],
+  },
+  {
     slug: 'selzy',
     title: 'Selzy. Email marketing platform.',
     titleLines: ['Selzy.', 'Email marketing platform.'],
@@ -10,6 +90,7 @@ export const projects: Project[] = [
       { label: 'Marketing Design', hoverBg: '#ff4d9d' },
     ],
     cover: { label: 'selzy cover' },
+    coverHover: { label: 'selzy hover' },
     slots: [
       { label: 'selzy 01' },
       { label: 'selzy 02' },
@@ -27,6 +108,7 @@ export const projects: Project[] = [
       { label: 'Art Direction', hoverBg: '#ff6a2b' },
     ],
     cover: { label: 'proove cover' },
+    coverHover: { label: 'proove hover' },
     slots: [
       { label: 'proove 01' },
       { label: 'proove 02' },
@@ -44,6 +126,7 @@ export const projects: Project[] = [
       { label: 'Typography', hoverBg: '#2a6fdb' },
     ],
     cover: { label: 'solidarity' },
+    coverHover: { label: 'solidarity hover' },
     slots: [
       { label: 'solidarity 01' },
       { label: 'solidarity 02' },

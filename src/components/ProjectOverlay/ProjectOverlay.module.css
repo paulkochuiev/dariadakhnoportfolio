@@ -66,14 +66,41 @@
   background: var(--chip);
   border-radius: var(--radius-pill);
   padding: 7px 16px;
+  transition:
+    background 0.15s,
+    color 0.15s;
 }
 
-.cover {
-  aspect-ratio: 16 / 10;
-  margin-bottom: 14px;
+.tag:hover {
+  background: var(--hover-bg);
+  color: #fff;
 }
 
+/* Deck slides butt straight up against each other, the way the slides were laid out. */
+.deck {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Placeholders need a height to exist at all; real slides keep their own aspect. */
 .slot {
   height: clamp(300px, 46vw, 560px);
   margin-bottom: 14px;
+}
+
+img.slot,
+video.slot {
+  height: auto;
+  margin-bottom: 0;
+}
+
+.about {
+  margin: 0 0 1.1em;
+  max-width: 62ch;
+  font-size: clamp(16px, 1.6vw, 21px);
+  line-height: 1.45;
+}
+
+.about:last-of-type {
+  margin-bottom: clamp(30px, 5vw, 60px);
 }

@@ -3,9 +3,34 @@ import userEvent from '@testing-library/user-event'
 import { ProjectOverlay } from './ProjectOverlay'
 import { projects } from '../../data/projects'
 
-const project = projects[0]
+const project = projects.find((p) => p.slug === 'selzy')!
+const fem = projects.find((p) => p.slug === 'fem')!
 
 describe('ProjectOverlay', () => {
+  it('opens with the about copy, ahead of the whole deck', () => {
+    render(<ProjectOverlay project={fem} onClose={() => {}} />)
+
+    const slides = screen.getAllByRole('img')
+    expect(slides).toHaveLength(fem.slots.length)
+    expect(slides[0]).toHaveAttribute('src', fem.slots[0].src)
+
+    const about = screen.getByText(fem.about![0])
+    expect(
+      about.compareDocumentPosition(slides[0]) &
+        Node.DOCUMENT_POSITION_FOLLOWING,
+    ).toBeTruthy()
+  })
+
+  it('gives every tag its own hover colour', () => {
+    render(<ProjectOverlay project={fem} onClose={() => {}} />)
+
+    for (const tag of fem.tags) {
+      expect(screen.getByText(tag.label)).toHaveStyle({
+        '--hover-bg': tag.hoverBg,
+      })
+    }
+  })
+
   it('shows the project title and every tag', () => {
     render(<ProjectOverlay project={project} onClose={() => {}} />)
 
@@ -15,10 +40,9 @@ describe('ProjectOverlay', () => {
     }
   })
 
-  it('renders the cover and every detail slot', () => {
+  it('renders every detail slot', () => {
     render(<ProjectOverlay project={project} onClose={() => {}} />)
 
-    expect(screen.getByText(project.cover.label)).toBeInTheDocument()
     for (const slot of project.slots) {
       expect(screen.getByText(slot.label)).toBeInTheDocument()
     }

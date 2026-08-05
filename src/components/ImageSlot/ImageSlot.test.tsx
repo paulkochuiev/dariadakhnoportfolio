@@ -9,6 +9,19 @@ describe('ImageSlot', () => {
     expect(img).toHaveAttribute('src', '/growe-logo.png')
   })
 
+  it('plays an .mp4 src as a silent looping video', () => {
+    const { container } = render(
+      <ImageSlot image={{ label: 'we people slide 6', src: '/wepeople/6.mp4' }} />,
+    )
+
+    const video = container.querySelector('video')
+    expect(video).toHaveAttribute('src', '/wepeople/6.mp4')
+    expect(video).toHaveAttribute('aria-label', 'we people slide 6')
+    expect(video?.autoplay).toBe(true)
+    expect(video?.loop).toBe(true)
+    expect(video?.muted).toBe(true)
+  })
+
   it('falls back to a labelled placeholder when there is no src', () => {
     render(<ImageSlot image={{ label: 'selzy cover' }} />)
 

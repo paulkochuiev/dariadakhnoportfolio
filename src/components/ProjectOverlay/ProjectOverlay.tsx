@@ -1,3 +1,4 @@
+import type { CSSProperties } from 'react'
 import type { Project } from '../../types'
 import { useDialog } from '../../hooks/useDialog'
 import { ImageSlot } from '../ImageSlot/ImageSlot'
@@ -36,17 +37,27 @@ export function ProjectOverlay({ project, onClose }: ProjectOverlayProps) {
 
         <div className={styles.tags}>
           {project.tags.map((tag) => (
-            <span key={tag.label} className={styles.tag}>
+            <span
+              key={tag.label}
+              className={styles.tag}
+              style={{ '--hover-bg': tag.hoverBg } as CSSProperties}
+            >
               {tag.label}
             </span>
           ))}
         </div>
 
-        <ImageSlot image={project.cover} className={styles.cover} />
-
-        {project.slots.map((slot) => (
-          <ImageSlot key={slot.label} image={slot} className={styles.slot} />
+        {project.about?.map((paragraph) => (
+          <p key={paragraph} className={styles.about}>
+            {paragraph}
+          </p>
         ))}
+
+        <div className={styles.deck}>
+          {project.slots.map((slot) => (
+            <ImageSlot key={slot.label} image={slot} className={styles.slot} />
+          ))}
+        </div>
       </div>
     </div>
   )

@@ -1,3 +1,4 @@
+import type { CSSProperties } from 'react'
 import { Link } from 'react-router-dom'
 import { work } from '../../data/work'
 import { ImageSlot } from '../ImageSlot/ImageSlot'
@@ -29,15 +30,14 @@ export function Work() {
                 className={`${styles.layer} ${place.logoBackground ? styles.logo : ''}`}
                 style={
                   place.logoBackground
-                    ? { background: place.logoBackground }
+                    ? ({
+                        background: place.logoBackground,
+                        '--logo-scale': place.logoScale,
+                      } as CSSProperties)
                     : undefined
                 }
               >
                 <ImageSlot image={place.image} className={styles.fill} />
-              </div>
-
-              <div className={`${styles.layer} ${styles.onHover}`}>
-                <ImageSlot image={place.hoverImage} className={styles.fill} />
               </div>
             </div>
 

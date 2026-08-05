@@ -12,14 +12,25 @@ export function ProjectsPage() {
     <main className={styles.page}>
       <section className={styles.featured}>
         {projects.map((project) => (
-          <div key={project.slug}>
-            <ImageSlot image={project.cover} className={styles.cover} />
+          // The whole card is one click target; the title button inside is what
+          // the a11y tree announces and what carries the keyboard path.
+          <div
+            key={project.slug}
+            className={styles.featuredItem}
+            onClick={() => setOpenProject(project)}
+          >
+            <div className={styles.coverFrame}>
+              <ImageSlot image={project.cover} className={styles.cover} />
+              <ImageSlot
+                image={project.coverHover}
+                className={`${styles.cover} ${styles.coverOnHover}`}
+              />
+            </div>
 
             <h3 className={styles.title}>
               <button
                 type="button"
                 className={styles.titleButton}
-                onClick={() => setOpenProject(project)}
                 aria-label={project.title}
               >
                 {project.titleLines[0]}

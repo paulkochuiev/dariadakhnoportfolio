@@ -43,12 +43,11 @@ export interface WorkPlace {
   name: string
   href: string
   blurb: string
-  /** Shown at rest. */
   image: ImageRef
-  /** Swapped in on hover. */
-  hoverImage: ImageRef
   /** Set when `image` is a brand logo: gives it a backdrop and insets the mark. */
   logoBackground?: string
+  /** Nudges one mark against the shared cap when its artwork sits odd, 1 = default. */
+  logoScale?: number
 }
 
 export interface ProjectTag {
@@ -63,7 +62,13 @@ export interface Project {
   /** Two-line form, used by the featured card. */
   titleLines: [string, string]
   tags: ProjectTag[]
+  /** Card preview on the projects grid; the overlay shows the deck instead. */
   cover: ImageRef
+  /** Swapped in over `cover` on hover. */
+  coverHover: ImageRef
+  /** Intro copy, one entry per paragraph, opening the overlay ahead of the deck. */
+  about?: string[]
+  /** The deck, in reading order. */
   slots: ImageRef[]
 }
 

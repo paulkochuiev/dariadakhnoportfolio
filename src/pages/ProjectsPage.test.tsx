@@ -25,6 +25,38 @@ describe('ProjectsPage', () => {
     }
   })
 
+  it('stacks a hover image behind every cover', () => {
+    render(<ProjectsPage />)
+
+    for (const project of projects) {
+      // Real covers carry the label as alt text, placeholders as their caption.
+      const { label } = project.coverHover
+      expect(
+        screen.queryByAltText(label) ?? screen.queryByText(label),
+      ).toBeInTheDocument()
+    }
+  })
+
+  it('opens the detail overlay from a tag, so the whole card is one target', async () => {
+    render(<ProjectsPage />)
+
+    await userEvent.click(screen.getAllByText(projects[0].tags[0].label)[0])
+
+    expect(
+      screen.getByRole('dialog', { name: projects[0].title }),
+    ).toBeInTheDocument()
+  })
+
+  it('opens the detail overlay from the cover image', async () => {
+    render(<ProjectsPage />)
+
+    await userEvent.click(screen.getByAltText(projects[0].cover.label))
+
+    expect(
+      screen.getByRole('dialog', { name: projects[0].title }),
+    ).toBeInTheDocument()
+  })
+
   it('opens the detail overlay for the clicked project', async () => {
     render(<ProjectsPage />)
 
