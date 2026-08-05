@@ -15,13 +15,23 @@ export function Hero() {
       <div className={styles.tiles}>
         {profile.heroTiles.map((tile) => (
           <div key={tile.label} className={styles.tile}>
-            {tile.src ? (
-              <img className={styles.tileMedia} src={tile.src} alt={tile.label} />
-            ) : (
+            {!tile.src ? (
               <>
                 <span className={styles.tileFill} />
                 <span className={styles.tileLabel}>{tile.label}</span>
               </>
+            ) : tile.src.endsWith('.mp4') ? (
+              <video
+                className={styles.tileMedia}
+                src={tile.src}
+                aria-label={tile.label}
+                autoPlay
+                loop
+                muted
+                playsInline
+              />
+            ) : (
+              <img className={styles.tileMedia} src={tile.src} alt={tile.label} />
             )}
           </div>
         ))}

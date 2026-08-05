@@ -1,7 +1,7 @@
 import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { ProjectsPage } from './ProjectsPage'
-import { mosaic, projects } from '../data/projects'
+import { highlights, projects } from '../data/projects'
 
 describe('ProjectsPage', () => {
   it('renders every featured project with its tags', () => {
@@ -17,11 +17,41 @@ describe('ProjectsPage', () => {
     }
   })
 
-  it('renders every mosaic slot', () => {
+  it('renders every highlight', () => {
     render(<ProjectsPage />)
 
-    for (const item of mosaic) {
-      expect(screen.getByText(item.label)).toBeInTheDocument()
+    for (const item of highlights) {
+      // Stills carry the label as alt text, the animated one as an aria-label.
+      expect(
+        screen.queryByAltText(item.label) ??
+          screen.queryByLabelText(item.label),
+      ).toBeInTheDocument()
+    }
+  })
+
+  it('keeps the animated highlight playing', () => {
+    const { container } = render(<ProjectsPage />)
+
+    const video = container.querySelector('section video')
+    expect(video).toHaveAttribute('src', '/wepeople/2.mp4')
+    expect((video as HTMLVideoElement).autoplay).toBe(true)
+    expect((video as HTMLVideoElement).loop).toBe(true)
+  })
+
+  it('opens the project a highlight belongs to', async () => {
+    render(<ProjectsPage />)
+
+    const item = highlights.find((h) => h.slug === 'we-people')!
+    await userEvent.click(screen.getByLabelText(item.label))
+
+    expect(
+      screen.getByRole('dialog', { name: 'We People. Internal podcast.' }),
+    ).toBeInTheDocument()
+  })
+
+  it('points every highlight at a project that exists', () => {
+    for (const item of highlights) {
+      expect(projects.some((p) => p.slug === item.slug)).toBe(true)
     }
   })
 

@@ -21,7 +21,7 @@ describe('App', () => {
   it('renders the projects page at /projects', () => {
     renderAt('/projects')
 
-    expect(screen.getByRole('button', { name: /Selzy/ })).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'Borsch Market. Local farm shop.' })).toBeInTheDocument()
     expect(screen.queryByRole('heading', { level: 2, name: 'skills' })).not.toBeInTheDocument()
   })
 
@@ -36,6 +36,6 @@ describe('App', () => {
 
     await userEvent.click(screen.getByRole('link', { name: 'projects' }))
 
-    expect(screen.getByRole('button', { name: /Selzy/ })).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'Borsch Market. Local farm shop.' })).toBeInTheDocument()
   })
 })

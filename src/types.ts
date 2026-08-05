@@ -72,8 +72,12 @@ export interface Project {
   slots: ImageRef[]
 }
 
-export interface MosaicItem extends ImageRef {
-  height: number
+/** A single slide pulled out of a project into the highlights library below the grid. */
+export interface Highlight extends ImageRef {
+  /** Slug of the project this came from; clicking opens it. */
+  slug: string
+  /** Crop shape, e.g. '3 / 4' — mixed on purpose so the columns end ragged. */
+  ratio: string
 }
 
 export interface SkillCategory {

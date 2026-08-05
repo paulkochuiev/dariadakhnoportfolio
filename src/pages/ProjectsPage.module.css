@@ -99,16 +99,25 @@ img.coverOnHover {
   margin: clamp(46px, 6vw, 78px) 0 clamp(22px, 3vw, 32px);
 }
 
+/* Highlights pulled from the projects above; mixed crops keep the columns ragged. */
 .mosaic {
   columns: clamp(150px, 21vw, 250px);
   column-gap: 13px;
 }
 
 .mosaicItem {
+  display: block;
+  width: 100%;
   break-inside: avoid;
   margin-bottom: 13px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
 }
 
-.mosaicSlot {
+.mosaicSlot,
+img.mosaicSlot,
+video.mosaicSlot {
   height: 100%;
 }

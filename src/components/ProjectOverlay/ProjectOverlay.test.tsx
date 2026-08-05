@@ -3,7 +3,7 @@ import userEvent from '@testing-library/user-event'
 import { ProjectOverlay } from './ProjectOverlay'
 import { projects } from '../../data/projects'
 
-const project = projects.find((p) => p.slug === 'selzy')!
+const project = projects.find((p) => p.slug === 'borsch-market')!
 const fem = projects.find((p) => p.slug === 'fem')!
 
 describe('ProjectOverlay', () => {
@@ -40,11 +40,11 @@ describe('ProjectOverlay', () => {
     }
   })
 
-  it('renders every detail slot', () => {
+  it('renders every slide in the deck', () => {
     render(<ProjectOverlay project={project} onClose={() => {}} />)
 
     for (const slot of project.slots) {
-      expect(screen.getByText(slot.label)).toBeInTheDocument()
+      expect(screen.getByAltText(slot.label)).toBeInTheDocument()
     }
   })
 

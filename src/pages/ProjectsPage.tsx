@@ -1,5 +1,5 @@
 import { useState, type CSSProperties } from 'react'
-import { mosaic, projects } from '../data/projects'
+import { highlights, projects } from '../data/projects'
 import type { Project } from '../types'
 import { ImageSlot } from '../components/ImageSlot/ImageSlot'
 import { ProjectOverlay } from '../components/ProjectOverlay/ProjectOverlay'
@@ -7,6 +7,9 @@ import styles from './ProjectsPage.module.css'
 
 export function ProjectsPage() {
   const [openProject, setOpenProject] = useState<Project | null>(null)
+
+  const openBySlug = (slug: string) =>
+    setOpenProject(projects.find((p) => p.slug === slug) ?? null)
 
   return (
     <main className={styles.page}>
@@ -57,14 +60,16 @@ export function ProjectsPage() {
       <hr className={styles.rule} />
 
       <section className={styles.mosaic}>
-        {mosaic.map((item) => (
-          <div
+        {highlights.map((item) => (
+          <button
             key={item.label}
+            type="button"
             className={styles.mosaicItem}
-            style={{ height: item.height }}
+            style={{ aspectRatio: item.ratio }}
+            onClick={() => openBySlug(item.slug)}
           >
             <ImageSlot image={item} className={styles.mosaicSlot} />
-          </div>
+          </button>
         ))}
       </section>
 

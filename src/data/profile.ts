@@ -9,12 +9,12 @@ export const profile: Profile = {
 
   portrait: { label: 'Daria Dakhno', src: '/portrait.jpg' },
 
-  // Reveal on hover over each tile. Add `src` to swap a real GIF in for the placeholder.
+  // Reveal on hover over each tile. `.mp4` plays as a silent loop, anything else is a still.
   heroTiles: [
-    { label: 'gif 01' },
-    { label: 'gif 02' },
-    { label: 'gif 03' },
-    { label: 'gif 04' },
+    { label: 'Budapest at night', src: '/hero-1.jpg' },
+    { label: 'cat', src: '/hero-cat.mp4' },
+    { label: 'Copenhagen harbour', src: '/hero-3.jpg' },
+    { label: 'spring in a leather jacket', src: '/hero-4.jpg' },
   ],
 
   whatIDo: [

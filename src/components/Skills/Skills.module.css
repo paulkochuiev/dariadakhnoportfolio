@@ -88,6 +88,18 @@
     border-left: 0;
   }
 
+  /* One shared label width, so both lists start on the same line. */
+  .label,
+  .labelNarrow {
+    width: clamp(88px, 26vw, 120px);
+  }
+
+  /* The two "what I do" columns stack, and should read as one list. */
+  .columns {
+    flex-direction: column;
+    gap: 0;
+  }
+
   .nowrap {
     white-space: normal;
   }
