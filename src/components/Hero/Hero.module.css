@@ -85,6 +85,12 @@
   animation-duration: 5s;
 }
 
+/* Portrait shot in a landscape tile: centre the crop on the face rather
+   than the middle of the frame, which lands on her hands. */
+.tile:nth-child(1) .tileMedia {
+  object-position: 50% 60%;
+}
+
 .tile:nth-child(2) {
   left: 15%;
   bottom: 0;
