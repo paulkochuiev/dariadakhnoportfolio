@@ -81,6 +81,30 @@ export const projects: Project[] = [
       { label: 'We People slide 11', src: '/wepeople/11.jpg' },
     ],
   },
+  {
+    slug: 'vesk',
+    title: 'VESK. Hand balm.',
+    titleLines: ['VESK.', 'Hand balm.'],
+    tags: [
+      { label: 'Brand Identity', hoverBg: '#b4552a' },
+      { label: 'Art Direction', hoverBg: '#4a5a3a' },
+      { label: 'Packaging Design', hoverBg: '#35617f' },
+      { label: 'Visual System', hoverBg: '#b4552a' },
+      { label: 'Campaign Design', hoverBg: '#4a5a3a' },
+    ],
+    cover: { label: 'VESK moss & cedarwood', src: '/vesk/9.webp' },
+    coverHover: { label: 'VESK wordmark in balm', src: '/vesk/1.webp' },
+    about: [
+      'Visual identity and packaging system for VESK, a contemporary hand balm brand inspired by sensory fragrances and everyday rituals. The collection features three scent worlds: Orange Blossom & Wet Concrete, Moss & Cedarwood, and Sea Salt & Bergamot.',
+      'The identity combines minimal typography, tactile textures, atmospheric photography, and a restrained color palette, creating a refined yet distinctive visual language for each fragrance while keeping the collection cohesive.',
+      'Art direction for the product photography and launch visuals leans on soft focus, natural elements, and cinematic lighting to create an intimate, sensory mood.',
+      'The final identity positions VESK as a modern, design-led beauty brand with a flexible visual system across packaging, campaigns, and digital communications.',
+    ],
+    slots: Array.from({ length: 12 }, (_, i) => ({
+      label: `VESK slide ${i + 1}`,
+      src: `/vesk/${i + 1}.webp`,
+    })),
+  },
 ]
 
 export const highlights: Highlight[] = [
@@ -90,11 +114,25 @@ export const highlights: Highlight[] = [
     slug: 'borsch-market',
     ratio: '3 / 4',
   },
+  // Slide 7 is a two-up campaign spread; its halves are split apart on purpose.
+  {
+    label: 'VESK sea salt & bergamot portrait',
+    src: '/vesk/campaign-portrait.webp',
+    slug: 'vesk',
+    ratio: '960 / 1284',
+  },
   {
     label: 'We People podcast opener',
     src: '/wepeople/2.mp4',
     slug: 'we-people',
     ratio: '16 / 9',
+  },
+  // Slide 11 is letterboxed on black; this is the notebook spread lifted out of it.
+  {
+    label: 'VESK fragrance notebook',
+    src: '/vesk/notebook.webp',
+    slug: 'vesk',
+    ratio: '1368 / 1021',
   },
   // Left panel of slide 10, cropped away from the laptop next to it.
   {
@@ -103,11 +141,23 @@ export const highlights: Highlight[] = [
     slug: 'we-people',
     ratio: '901 / 995',
   },
+  {
+    label: 'VESK sea salt & bergamot stones',
+    src: '/vesk/campaign-stones.webp',
+    slug: 'vesk',
+    ratio: '959 / 1284',
+  },
   // The title animation cuts between five backdrops; this is its plum frame.
   {
     label: 'Borsch Market plums',
     src: '/borsch/plums.jpg',
     slug: 'borsch-market',
     ratio: '16 / 9',
+  },
+  {
+    label: 'VESK orange blossom & wet concrete',
+    src: '/vesk/5.webp',
+    slug: 'vesk',
+    ratio: '1920 / 1277',
   },
 ]
