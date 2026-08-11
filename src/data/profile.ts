@@ -5,7 +5,7 @@ export const profile: Profile = {
   name: 'daria dakhno',
 
   intro:
-    'Hi! I’m a senior graphic designer with 7+ years of experience in brand identity, marketing design, and motion. I create complete visual systems — from concept to execution — across digital, print, and animated formats.',
+    'Hi! I’m a senior brand & marketing designer with 7+ years of experience in brand identity, marketing design, and motion. I build complete visual systems — from concept to execution — including AI-produced video for brands across Europe and LATAM.',
 
   portrait: { label: 'Daria Dakhno', src: '/portrait.jpg' },
 
@@ -29,14 +29,13 @@ export const profile: Profile = {
   ],
 
   howIWork: [
-    'I build complete visual systems, from concept to execution',
     'I combine a strategic mindset with refined visual craft',
     'I design across digital, print, and animated formats',
     'I localize and adapt identities for EU and LATAM markets',
     'I care about recognition, emotion, and measurable growth',
     'I move fast from campaigns to landing pages, social, and motion',
     'I quickly learn tools I don’t know yet',
-    'I work with AI generation for video and motion',
+    'I direct AI video production, from script to final delivery',
   ],
 
   personal: [
@@ -72,7 +71,7 @@ export const profile: Profile = {
     },
     {
       label: 'Download CV',
-      href: '/Daria_Dakhno_Senior_Graphic_Marketing_Designer.pdf',
+      href: '/Daria_Dakhno_Senior_Brand_Marketing_Designer.pdf',
       hoverBg: '#00c853',
       download: true,
     },

@@ -1,5 +1,7 @@
 import { useState, type CSSProperties } from 'react'
 import { highlights, projects } from '../data/projects'
+import { seo } from '../data/seo'
+import { useDocumentMeta } from '../hooks/useDocumentMeta'
 import type { Project } from '../types'
 import { ImageSlot } from '../components/ImageSlot/ImageSlot'
 import { ProjectOverlay } from '../components/ProjectOverlay/ProjectOverlay'
@@ -7,6 +9,7 @@ import styles from './ProjectsPage.module.css'
 
 export function ProjectsPage() {
   const [openProject, setOpenProject] = useState<Project | null>(null)
+  useDocumentMeta(seo.projects)
 
   const openBySlug = (slug: string) =>
     setOpenProject(projects.find((p) => p.slug === slug) ?? null)

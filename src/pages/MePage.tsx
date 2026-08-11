@@ -1,4 +1,6 @@
 import { useState } from 'react'
+import { seo } from '../data/seo'
+import { useDocumentMeta } from '../hooks/useDocumentMeta'
 import { Hero } from '../components/Hero/Hero'
 import { PersonalStuff } from '../components/PersonalStuff/PersonalStuff'
 import { SkillMapModal } from '../components/SkillMapModal/SkillMapModal'
@@ -7,6 +9,7 @@ import { Work } from '../components/Work/Work'
 
 export function MePage() {
   const [skillMapOpen, setSkillMapOpen] = useState(false)
+  useDocumentMeta(seo.home)
 
   return (
     <main>

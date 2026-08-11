@@ -2,9 +2,80 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/png" href="/favicon.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Daria Dakhno — Senior Graphic Designer</title>
+
+    <!-- Google wants a favicon that is a multiple of 48px; anything else is
+         dropped for a generic globe in mobile results. -->
+    <link rel="icon" type="image/png" href="/favicon.png" sizes="32x32" />
+    <link rel="icon" type="image/png" href="/favicon-192.png" sizes="192x192" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+
+    <!-- The home page's copy. useDocumentMeta rewrites these per route, but
+         social crawlers never run JS, so this is all they will ever read. -->
+    <title>Daria Dakhno — Senior Brand &amp; Marketing Designer</title>
+    <meta
+      name="description"
+      content="Senior brand &amp; marketing designer, 7+ years. Brand identity, marketing design, motion, and AI-produced video for brands across Europe and LATAM."
+    />
+    <link rel="canonical" href="https://dariadakhno.com/" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Daria Dakhno" />
+    <meta property="og:url" content="https://dariadakhno.com/" />
+    <meta
+      property="og:title"
+      content="Daria Dakhno — Senior Brand &amp; Marketing Designer"
+    />
+    <meta
+      property="og:description"
+      content="Senior brand &amp; marketing designer, 7+ years. Brand identity, marketing design, motion, and AI-produced video for brands across Europe and LATAM."
+    />
+    <meta property="og:image" content="https://dariadakhno.com/og-image.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="Daria Dakhno, senior brand and marketing designer"
+    />
+    <meta property="og:locale" content="en_US" />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta
+      name="twitter:title"
+      content="Daria Dakhno — Senior Brand &amp; Marketing Designer"
+    />
+    <meta
+      name="twitter:description"
+      content="Senior brand &amp; marketing designer, 7+ years. Brand identity, marketing design, motion, and AI-produced video for brands across Europe and LATAM."
+    />
+    <meta name="twitter:image" content="https://dariadakhno.com/og-image.jpg" />
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Daria Dakhno",
+        "jobTitle": "Senior Brand & Marketing Designer",
+        "url": "https://dariadakhno.com/",
+        "image": "https://dariadakhno.com/portrait.jpg",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Warsaw",
+          "addressCountry": "PL"
+        },
+        "sameAs": [
+          "https://www.linkedin.com/in/dariadakhno/",
+          "https://www.behance.net/dariadakhno"
+        ],
+        "knowsAbout": [
+          "Brand Identity",
+          "Marketing Design",
+          "Motion Design",
+          "Commercial Illustration",
+          "Design Systems"
+        ]
+      }
+    </script>
   </head>
   <body>
     <div id="root"></div>

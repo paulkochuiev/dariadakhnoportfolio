@@ -1,0 +1,25 @@
+export const SITE_URL = 'https://dariadakhno.com'
+
+export interface PageMeta {
+  title: string
+  description: string
+  /** Route path, joined onto SITE_URL for canonical and og:url. */
+  path: string
+}
+
+// index.html carries the home entries statically: social crawlers never run JS,
+// so those are the only ones LinkedIn and friends will ever read.
+export const seo: Record<'home' | 'projects', PageMeta> = {
+  home: {
+    title: 'Daria Dakhno — Senior Brand & Marketing Designer',
+    description:
+      'Senior brand & marketing designer, 7+ years. Brand identity, marketing design, motion, and AI-produced video for brands across Europe and LATAM.',
+    path: '/',
+  },
+  projects: {
+    title: 'Projects — Daria Dakhno',
+    description:
+      'Selected work — brand identity, packaging, and campaign design for VESK, FEM, Borsch Market, and We People.',
+    path: '/projects',
+  },
+}
