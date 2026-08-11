@@ -6,6 +6,8 @@ export interface ImageRef {
       they are what reserves the box before the file arrives. */
   width?: number
   height?: number
+  /** Offer this `.mp4` with sound. Everything else stays a silent loop. */
+  sound?: boolean
 }
 
 /** A hero hover-reveal tile. Geometry lives in Hero.module.css; only content is data. */
@@ -66,6 +68,10 @@ export interface Project {
   /** Two-line form, used by the featured card. */
   titleLines: [string, string]
   tags: ProjectTag[]
+  /** Crop shape of the card, e.g. '4 / 5'. Deliberately mixed across projects:
+      it reserves the card's height before the image loads and staggers the
+      masonry columns, so the grid packs like a pinboard rather than a table. */
+  coverRatio: string
   /** Card preview on the projects grid; the overlay shows the deck instead. */
   cover: ImageRef
   /** Swapped in over `cover` on hover. */
@@ -78,10 +84,13 @@ export interface Project {
 
 /** A single slide pulled out of a project into the highlights library below the grid. */
 export interface Highlight extends ImageRef {
-  /** Slug of the project this came from; clicking opens it. */
-  slug: string
+  /** Slug of the project this came from; clicking opens it. Marketing pieces
+      have no case behind them and leave this unset — those tiles are inert. */
+  slug?: string
   /** Crop shape, e.g. '3 / 4' — mixed on purpose so the columns end ragged. */
   ratio: string
+  /** What the piece was, shown on hover. Only for tiles with no case to open. */
+  note?: string
 }
 
 export interface SkillCategory {

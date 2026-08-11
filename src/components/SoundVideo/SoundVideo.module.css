@@ -1,0 +1,62 @@
+.frame {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  background: var(--placeholder);
+}
+
+.video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Sits over the footage, so it carries its own scrim rather than relying on
+   whatever frame happens to be playing underneath. */
+.control {
+  position: absolute;
+  right: 14px;
+  bottom: 14px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: rgb(0 0 0 / 0.55);
+  color: #fff;
+  font: inherit;
+  font-size: 14px;
+  line-height: 1;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.control:hover {
+  background: rgb(0 0 0 / 0.78);
+}
+
+.prompt {
+  white-space: nowrap;
+  font-size: 13px;
+  letter-spacing: 0.01em;
+  animation: reveal 0.25s ease-out;
+}
+
+@keyframes reveal {
+  from {
+    opacity: 0;
+    transform: translateX(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .prompt {
+    animation: none;
+  }
+}

@@ -2,45 +2,39 @@
   margin-top: clamp(26px, 3.6vw, 42px);
 }
 
-/* Brick layout: covers keep their own proportions, so the columns end ragged. */
+/* Pinboard: cards keep their own proportions, so the columns end ragged. The
+   dealing is done by Masonry — CSS columns would fill top-to-bottom and drop
+   the second card under the first instead of beside it. */
 .featured {
-  columns: clamp(260px, 24vw, 340px);
-  column-gap: clamp(18px, 2.2vw, 28px);
+  --masonry-gap: clamp(18px, 2.2vw, 28px);
 }
 
 /* The card is a click target, so dragging across it shouldn't select its text. */
 .featuredItem {
-  break-inside: avoid;
-  margin-bottom: clamp(32px, 4vw, 54px);
   cursor: pointer;
   user-select: none;
+  padding-bottom: clamp(14px, 1.8vw, 26px);
 }
 
+/* The frame owns the shape, not the artwork: `--cover-ratio` comes from the
+   project and differs per card, which is what staggers the columns. It also
+   reserves the height before the image loads, so nothing reshuffles on arrival. */
 .coverFrame {
   position: relative;
+  aspect-ratio: var(--cover-ratio, 5 / 6);
 }
 
-/* Placeholders have no proportions of their own and need one to exist. Real
-   covers must be left out of it: any author `aspect-ratio` here — including
-   `auto` — outranks the width/height presentational hint, and without that hint
-   the image reserves no box at all until it loads, which reshuffles the whole
-   column. Their ratio comes from the intrinsic size in the data instead. */
-.cover:not(img) {
-  aspect-ratio: 5 / 6;
-}
-
+/* Both covers fill that frame and crop to it, so the hover swap is exact. */
+.cover,
 img.cover {
-  height: auto;
-}
-
-/* The resting cover sets the card height; this one fills it on hover, no fade.
-   A replaced element takes its own height from `auto`, so the fill is explicit
-   and has to outrank `img.cover` above. */
-.coverOnHover,
-img.coverOnHover {
   position: absolute;
   inset: 0;
+  width: 100%;
   height: 100%;
+  object-fit: cover;
+}
+
+.coverOnHover {
   opacity: 0;
 }
 
@@ -109,6 +103,7 @@ img.coverOnHover {
 }
 
 .mosaicItem {
+  position: relative;
   display: block;
   width: 100%;
   break-inside: avoid;
@@ -117,6 +112,42 @@ img.coverOnHover {
   border: 0;
   background: none;
   cursor: pointer;
+  overflow: hidden;
+}
+
+/* Tiles with no case behind them: nothing to click, so the caption is the
+   whole affordance. It stays in the DOM unhidden for assistive tech. */
+figure.mosaicItem {
+  cursor: default;
+  margin: 0 0 13px;
+}
+
+.note {
+  position: absolute;
+  inset: auto 0 0 0;
+  padding: 10px 12px;
+  background: rgb(0 0 0 / 0.72);
+  color: #fff;
+  font-size: 12px;
+  line-height: 1.3;
+  text-align: left;
+  opacity: 0;
+  transform: translateY(100%);
+  transition:
+    opacity 0.18s ease,
+    transform 0.18s ease;
+}
+
+figure.mosaicItem:hover .note,
+figure.mosaicItem:focus-within .note {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .note {
+    transition: none;
+  }
 }
 
 .mosaicSlot,

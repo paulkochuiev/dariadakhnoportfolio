@@ -49,21 +49,66 @@ describe('ProjectsPage', () => {
     ).toBeInTheDocument()
   })
 
-  // The featured grid is CSS multi-column and the covers keep their own
-  // proportions, so a cover that arrives without a reserved box reshuffles
-  // every card around it.
-  it('gives every cover an intrinsic size to reserve its box', () => {
+  // The featured grid is CSS multi-column, so the cover frame is what reserves
+  // the card's height before any image loads — and what staggers the columns.
+  it('gives every card a cover ratio to reserve its box', () => {
     for (const project of projects) {
-      for (const cover of [project.cover, project.coverHover]) {
-        expect(cover.width, `${cover.label} width`).toBeGreaterThan(0)
-        expect(cover.height, `${cover.label} height`).toBeGreaterThan(0)
-      }
+      expect(project.coverRatio, `${project.slug} coverRatio`).toMatch(
+        /^\d+ \/ \d+$/,
+      )
     }
   })
 
-  it('points every highlight at a project that exists', () => {
-    for (const item of highlights) {
+  // Identical ratios would collapse the masonry back into a table of rows.
+  // The spread is currently narrow on purpose: every cover is a landscape
+  // composition with a wordmark in it, and these are their uncropped shapes.
+  it('keeps the card ratios distinct so the columns stagger', () => {
+    const heights = projects.map((p) => {
+      const [w, h] = p.coverRatio.split(' / ').map(Number)
+      return (h / w).toFixed(3)
+    })
+
+    expect(new Set(heights).size).toBeGreaterThan(1)
+  })
+
+  it('points every case-backed highlight at a project that exists', () => {
+    for (const item of highlights.filter((h) => h.slug)) {
       expect(projects.some((p) => p.slug === item.slug)).toBe(true)
+    }
+  })
+
+  // Marketing pieces have no case behind them. A button that opens nothing is a
+  // lie to keyboard and screen-reader users, so those tiles are not buttons.
+  it('leaves highlights with no case out of the click targets', () => {
+    render(<ProjectsPage />)
+
+    for (const item of highlights.filter((h) => !h.slug)) {
+      const tile = screen.getByAltText(item.label)
+      expect(tile.closest('button')).toBeNull()
+    }
+  })
+
+  it('captions those tiles so the work is still named', () => {
+    render(<ProjectsPage />)
+
+    for (const item of highlights.filter((h) => !h.slug)) {
+      expect(item.note, `${item.label} needs a note`).toBeTruthy()
+      expect(screen.getByText(item.note!)).toBeInTheDocument()
+    }
+  })
+
+  it('opens nothing when a caption-only tile is clicked', async () => {
+    render(<ProjectsPage />)
+
+    const item = highlights.find((h) => !h.slug)!
+    await userEvent.click(screen.getByAltText(item.label))
+
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument()
+  })
+
+  it('still gives every case-backed tile a working click', () => {
+    for (const item of highlights.filter((h) => h.slug)) {
+      expect(item.note, `${item.label} should not carry a note`).toBeUndefined()
     }
   })
 

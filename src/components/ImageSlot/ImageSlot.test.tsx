@@ -86,6 +86,21 @@ describe('ImageSlot', () => {
     expect(img).not.toHaveClass(styles.loading)
   })
 
+  // Only the AI case offers sound; everything else stays a silent loop.
+  it('gives a sound-flagged video its own player with a control', () => {
+    render(<ImageSlot image={{ label: 'AI reveal', src: '/ai/2.mp4', sound: true }} />)
+
+    expect(
+      screen.getByRole('button', { name: /turn on sound/i }),
+    ).toBeInTheDocument()
+  })
+
+  it('leaves an unflagged video as a plain silent loop', () => {
+    render(<ImageSlot image={{ label: 'we people slide 6', src: '/wepeople/6.mp4' }} />)
+
+    expect(screen.queryByRole('button')).not.toBeInTheDocument()
+  })
+
   it('falls back to a labelled placeholder when there is no src', () => {
     render(<ImageSlot image={{ label: 'selzy cover' }} />)
 

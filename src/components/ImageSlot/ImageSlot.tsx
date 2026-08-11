@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import type { ImageRef } from '../../types'
+import { SoundVideo } from '../SoundVideo/SoundVideo'
 import styles from './ImageSlot.module.css'
 
 interface ImageSlotProps {
@@ -16,6 +17,12 @@ export function ImageSlot({ image, className }: ImageSlotProps) {
   // moment it paints. An empty slot is a permanent state, not a pending one.
   const pending = loaded ? base : `${base} ${styles.loading}`
   const done = () => setLoaded(true)
+
+  // Only the AI case has a soundtrack worth offering, and it brings its own
+  // controls; the skeleton belongs to the plain loops below.
+  if (image.src?.endsWith('.mp4') && image.sound) {
+    return <SoundVideo src={image.src} label={image.label} className={className} />
+  }
 
   // Long animations ship as video — the same artwork as a GIF costs tens of MB.
   if (image.src?.endsWith('.mp4')) {

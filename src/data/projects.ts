@@ -3,6 +3,7 @@ import type { Highlight, Project } from '../types'
 export const projects: Project[] = [
   {
     slug: 'fem',
+    coverRatio: '16 / 9',
     title: 'FEM. International leadership program.',
     titleLines: ['FEM.', 'International leadership program.'],
     tags: [
@@ -27,6 +28,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'borsch-market',
+    coverRatio: '1200 / 684',
     title: 'Borsch Market. Local farm shop.',
     titleLines: ['Borsch Market.', 'Local farm shop.'],
     tags: [
@@ -65,6 +67,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'we-people',
+    coverRatio: '1600 / 1078',
     title: 'We People. Internal podcast.',
     titleLines: ['We People.', 'Internal podcast.'],
     tags: [
@@ -108,6 +111,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'vesk',
+    coverRatio: '1920 / 1288',
     title: 'VESK. Hand balm.',
     titleLines: ['VESK.', 'Hand balm.'],
     tags: [
@@ -140,6 +144,45 @@ export const projects: Project[] = [
       src: `/vesk/${i + 1}.webp`,
     })),
   },
+  {
+    slug: 'ai-agents',
+    coverRatio: '2 / 1',
+    title: 'AI Agents. Internal communications.',
+    titleLines: ['AI Agents.', 'Internal communications.'],
+    tags: [
+      { label: 'Research', hoverBg: '#1b6fb8' },
+      { label: 'Creative Concept', hoverBg: '#2f9e6e' },
+      { label: 'AI Character Design', hoverBg: '#5b46c9' },
+      { label: 'Art Direction', hoverBg: '#1b6fb8' },
+      { label: 'Video Production', hoverBg: '#2f9e6e' },
+    ],
+    cover: {
+      label: 'AI agents together',
+      src: '/ai/4.webp',
+      width: 1920,
+      height: 960,
+    },
+    coverHover: {
+      label: 'AI agents key visual',
+      src: '/ai/1.webp',
+      width: 1920,
+      height: 960,
+    },
+    about: [
+      'A pair of AI assistant characters for internal communications, built to make corporate content more engaging, recognizable, and emotionally expressive.',
+      'The project started with employee research. A survey mapped what people expected and responded to, and those findings shaped both personalities and the visual direction. A key goal was two contrasting characters, each carrying a different communication style.',
+      'The first is a female robot, composed and serious. Her identity draws on Mavka, a mystical figure from Ukrainian folklore tied to nature, reinterpreted through a futuristic lens — a sleek robotic build with botanical detail, green accents, and a calm, mysterious presence.',
+      'The second agent is her playful counterpart: friendly, expressive, approachable. Soft fluffy form, bright expressions, and exaggerated proportions carry the warmth.',
+      'The video content featuring both characters was produced alongside the design, keeping them legible as one AI universe while holding their personalities apart.',
+    ],
+    // Still, both films, still — the two videos sit together in the middle.
+    slots: [
+      { label: 'AI agents key visual', src: '/ai/4.webp' },
+      { label: 'AI agents reveal film', src: '/ai/2.mp4', sound: true },
+      { label: 'AI agents in conversation', src: '/ai/3.mp4', sound: true },
+      { label: 'AI agents lockup', src: '/ai/1.webp' },
+    ],
+  },
 ]
 
 export const highlights: Highlight[] = [
@@ -156,6 +199,13 @@ export const highlights: Highlight[] = [
     slug: 'vesk',
     ratio: '960 / 1284',
   },
+  // The frame the reveal film builds to, lifted out as a still.
+  {
+    label: 'AI agents reveal',
+    src: '/ai/reveal.webp',
+    slug: 'ai-agents',
+    ratio: '16 / 9',
+  },
   {
     label: 'We People podcast opener',
     src: '/wepeople/2.mp4',
@@ -168,6 +218,14 @@ export const highlights: Highlight[] = [
     src: '/vesk/notebook.webp',
     slug: 'vesk',
     ratio: '1368 / 1021',
+  },
+  // Halves of the conversation film, cut at its strongest scene change (20.6s)
+  // and running silent — sound belongs to the deck, not the mosaic.
+  {
+    label: 'AI agents meeting',
+    src: '/ai/agents-a.mp4',
+    slug: 'ai-agents',
+    ratio: '16 / 9',
   },
   // Left panel of slide 10, cropped away from the laptop next to it.
   {
@@ -182,6 +240,12 @@ export const highlights: Highlight[] = [
     slug: 'vesk',
     ratio: '959 / 1284',
   },
+  {
+    label: 'AI agents handover',
+    src: '/ai/agents-b.mp4',
+    slug: 'ai-agents',
+    ratio: '16 / 9',
+  },
   // The title animation cuts between five backdrops; this is its plum frame.
   {
     label: 'Borsch Market plums',
@@ -194,5 +258,170 @@ export const highlights: Highlight[] = [
     src: '/vesk/5.webp',
     slug: 'vesk',
     ratio: '1920 / 1277',
+  },
+  // Marketing and HR pieces for Selzy, Growe Talents and Call Power. These have
+  // no case behind them yet, so they carry a note instead of a slug and their
+  // tiles do not pretend to be clickable.
+  {
+    label: 'Selzy webinar countdown',
+    src: '/marketing/selzy-webinar-countdown.webp',
+    ratio: '2400 / 1600',
+    note: 'Selzy — webinar countdown, PT-BR',
+  },
+  {
+    label: 'Selzy Africa event',
+    src: '/marketing/selzy-africa.webp',
+    ratio: '2160 / 3840',
+    note: 'Selzy — Africa digital innovators event',
+  },
+  {
+    label: 'Selzy AI webinar',
+    src: '/marketing/selzy-ai-webinar.webp',
+    ratio: '2160 / 2700',
+    note: 'Selzy — AI automation webinar',
+  },
+  {
+    label: 'Selzy copywriting tips',
+    src: '/marketing/selzy-copywriting-tips.webp',
+    ratio: '2160 / 2160',
+    note: 'Selzy — email copywriting tips',
+  },
+  {
+    label: 'Selzy Lisbon playlist',
+    src: '/marketing/selzy-lisbon-playlist.webp',
+    ratio: '2160 / 2160',
+    note: 'Selzy — Lisbon playlist',
+  },
+  {
+    label: 'Selzy Beyond the Doll',
+    src: '/marketing/selzy-beyond-the-doll.webp',
+    ratio: '2160 / 2160',
+    note: 'Selzy — Barbie marketing feature',
+  },
+  {
+    label: 'Selzy subject line tip',
+    src: '/marketing/selzy-subject-line-tip.webp',
+    ratio: '2160 / 2160',
+    note: 'Selzy — subject line tip card',
+  },
+  {
+    label: 'Growe Talents vacancies',
+    src: '/marketing/growe-talents-vacancies.webp',
+    ratio: '2160 / 2700',
+    note: 'Growe Talents — vacancies call',
+  },
+  {
+    label: 'Selzy by the numbers',
+    src: '/marketing/selzy-by-the-numbers.webp',
+    ratio: '2160 / 2160',
+    note: 'Selzy — Barbie campaign in numbers',
+  },
+  {
+    label: 'Selzy email tool finder',
+    src: '/marketing/selzy-email-tool-finder.webp',
+    ratio: '2560 / 1440',
+    note: 'Selzy — email tool finder',
+  },
+  {
+    label: 'Selzy ChatGPT prompts',
+    src: '/marketing/selzy-chatgpt-prompts.webp',
+    ratio: '3840 / 2160',
+    note: 'Selzy — 50 ChatGPT prompts',
+  },
+  {
+    label: 'Selzy expert training',
+    src: '/marketing/selzy-expert-training.webp',
+    ratio: '2160 / 3840',
+    note: 'Selzy — expert training webinar',
+  },
+  {
+    label: 'Selzy live B2B session',
+    src: '/marketing/selzy-live-b2b.webp',
+    ratio: '2400 / 1600',
+    note: 'Selzy — live B2B session, PT-BR',
+  },
+  {
+    label: 'Selzy workshop poster',
+    src: '/marketing/selzy-workshop-poster.webp',
+    ratio: '2604 / 3682',
+    note: 'Selzy — workshop poster, A4',
+  },
+  {
+    label: 'Selzy bulk email guide',
+    src: '/marketing/selzy-bulk-email-guide.webp',
+    ratio: '2560 / 1440',
+    note: 'Selzy — bulk email guide, PT-BR',
+  },
+  {
+    label: 'Selzy small business guide',
+    src: '/marketing/selzy-secret-weapon.webp',
+    ratio: '2560 / 1440',
+    note: 'Selzy — small business guide',
+  },
+  {
+    label: 'Selzy memes',
+    src: '/marketing/selzy-memes.webp',
+    ratio: '2160 / 2160',
+    note: 'Selzy — memes series',
+  },
+  {
+    label: 'Selzy subdomain guide',
+    src: '/marketing/selzy-subdomain-guide.webp',
+    ratio: '2560 / 1440',
+    note: 'Selzy — subdomain guide, PT-BR',
+  },
+  {
+    label: 'Call Power',
+    src: '/marketing/call-power-logo.webp',
+    ratio: '1920 / 1080',
+    note: 'Call Power — brand mark',
+  },
+  {
+    label: 'Call Power slides',
+    src: '/marketing/call-power-slides.webp',
+    ratio: '1920 / 1080',
+    note: 'Call Power — brand slides',
+  },
+  {
+    label: 'Meet Growe People',
+    src: '/marketing/meet-growe-people.webp',
+    ratio: '2400 / 1200',
+    note: 'Growe — Meet Growe People',
+  },
+  {
+    label: 'Growe Talents AI post',
+    src: '/marketing/growe-talents-ai.webp',
+    ratio: '2160 / 2700',
+    note: 'Growe Talents — AI won’t replace you',
+  },
+  {
+    label: 'Growe Talents hiring',
+    src: '/marketing/growe-talents-hiring.webp',
+    ratio: '2160 / 2700',
+    note: 'Growe Talents — we’re hiring',
+  },
+  {
+    label: 'Growe Talents vacancy digest',
+    src: '/marketing/growe-talents-vacancy-digest.webp',
+    ratio: '2160 / 2160',
+    note: 'Growe Talents — vacancy digest',
+  },
+  {
+    label: 'Selzy in Lisbon',
+    src: '/marketing/selzy-lisbon-connect.webp',
+    ratio: '2160 / 3840',
+    note: 'Selzy — Lisbon meetup invite',
+  },
+  {
+    label: 'Selzy personalisation guide',
+    src: '/marketing/selzy-personalisation.webp',
+    ratio: '2560 / 1440',
+    note: 'Selzy — personalisation guide, PT-BR',
+  },
+  {
+    label: 'Selzy post-purchase emails',
+    src: '/marketing/selzy-post-purchase.webp',
+    ratio: '2560 / 1440',
+    note: 'Selzy — post-purchase emails',
   },
 ]
