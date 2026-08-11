@@ -10,8 +10,13 @@ export const projects: Project[] = [
       { label: 'Art Direction', hoverBg: '#fe6da4' },
       { label: 'Merch Design', hoverBg: '#2a6fdb' },
     ],
-    cover: { label: 'FEM', src: '/fem/11.webp' },
-    coverHover: { label: 'FEM logo', src: '/fem/13.webp' },
+    cover: { label: 'FEM', src: '/fem/11.webp', width: 1920, height: 1080 },
+    coverHover: {
+      label: 'FEM logo',
+      src: '/fem/13.webp',
+      width: 1920,
+      height: 1080,
+    },
     about: [
       'FEM is an international leadership program designed for teenage girls aged 13–17. It provides a safe and inspiring space where young girls can develop leadership qualities, connect with peers worldwide, and become active participants in global society.',
     ],
@@ -29,8 +34,18 @@ export const projects: Project[] = [
       { label: 'Illustration', hoverBg: '#e2452b' },
       { label: 'Merch Design', hoverBg: '#6b6fd0' },
     ],
-    cover: { label: 'Borsch Market', src: '/borsch/cover.jpg' },
-    coverHover: { label: 'Borsch Market outdoor ads', src: '/borsch/5.jpg' },
+    cover: {
+      label: 'Borsch Market',
+      src: '/borsch/cover.jpg',
+      width: 1200,
+      height: 684,
+    },
+    coverHover: {
+      label: 'Borsch Market outdoor ads',
+      src: '/borsch/5.jpg',
+      width: 1600,
+      height: 1120,
+    },
     about: [
       'What is a Borsch Market? It’s a local shop with local farm products! Our goal was not only to refresh the external appearance of brand but also to create a recognizable and appealing identity that reflects the values of store and attracts new customers.',
     ],
@@ -60,8 +75,18 @@ export const projects: Project[] = [
       { label: 'Cover Design', hoverBg: '#ff1fa8' },
       { label: 'Promotional Assets', hoverBg: '#2b2be8' },
     ],
-    cover: { label: 'We People', src: '/wepeople/1.jpg' },
-    coverHover: { label: 'We People merch', src: '/wepeople/10.jpg' },
+    cover: {
+      label: 'We People',
+      src: '/wepeople/1.jpg',
+      width: 1600,
+      height: 1078,
+    },
+    coverHover: {
+      label: 'We People merch',
+      src: '/wepeople/10.jpg',
+      width: 1600,
+      height: 900,
+    },
     about: [
       'Visual identity for We People, an internal podcast where colleagues share their passions and personal stories beyond their job titles.',
       'A bold, approachable look built on digital collage — vibrant colors, playful stickers, layered graphics. A simple speech-bubble logo keeps the system scalable across episode covers, promo materials, and internal comms.',
@@ -92,8 +117,18 @@ export const projects: Project[] = [
       { label: 'Visual System', hoverBg: '#b4552a' },
       { label: 'Campaign Design', hoverBg: '#4a5a3a' },
     ],
-    cover: { label: 'VESK moss & cedarwood', src: '/vesk/9.webp' },
-    coverHover: { label: 'VESK wordmark in balm', src: '/vesk/1.webp' },
+    cover: {
+      label: 'VESK moss & cedarwood',
+      src: '/vesk/9.webp',
+      width: 1920,
+      height: 1288,
+    },
+    coverHover: {
+      label: 'VESK wordmark in balm',
+      src: '/vesk/1.webp',
+      width: 1920,
+      height: 1104,
+    },
     about: [
       'Visual identity and packaging system for VESK, a contemporary hand balm brand inspired by sensory fragrances and everyday rituals. The collection features three scent worlds: Orange Blossom & Wet Concrete, Moss & Cedarwood, and Sea Salt & Bergamot.',
       'The identity combines minimal typography, tactile textures, atmospheric photography, and a restrained color palette, creating a refined yet distinctive visual language for each fragrance while keeping the collection cohesive.',

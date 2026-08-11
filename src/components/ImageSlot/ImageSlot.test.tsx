@@ -22,6 +22,28 @@ describe('ImageSlot', () => {
     expect(video?.muted).toBe(true)
   })
 
+  // Without these the browser has no box to reserve until the bytes arrive, and
+  // the multi-column card grid reflows every time one lands.
+  it('publishes the intrinsic size so the box is reserved before the image loads', () => {
+    render(
+      <ImageSlot
+        image={{ label: 'VESK', src: '/vesk/9.webp', width: 1920, height: 1288 }}
+      />,
+    )
+
+    const img = screen.getByRole('img', { name: 'VESK' })
+    expect(img).toHaveAttribute('width', '1920')
+    expect(img).toHaveAttribute('height', '1288')
+  })
+
+  it('omits the size attributes when the entry has no dimensions', () => {
+    render(<ImageSlot image={{ label: 'Growe logo', src: '/growe-logo.png' }} />)
+
+    const img = screen.getByRole('img', { name: 'Growe logo' })
+    expect(img).not.toHaveAttribute('width')
+    expect(img).not.toHaveAttribute('height')
+  })
+
   it('falls back to a labelled placeholder when there is no src', () => {
     render(<ImageSlot image={{ label: 'selzy cover' }} />)
 

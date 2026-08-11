@@ -49,6 +49,18 @@ describe('ProjectsPage', () => {
     ).toBeInTheDocument()
   })
 
+  // The featured grid is CSS multi-column and the covers keep their own
+  // proportions, so a cover that arrives without a reserved box reshuffles
+  // every card around it.
+  it('gives every cover an intrinsic size to reserve its box', () => {
+    for (const project of projects) {
+      for (const cover of [project.cover, project.coverHover]) {
+        expect(cover.width, `${cover.label} width`).toBeGreaterThan(0)
+        expect(cover.height, `${cover.label} height`).toBeGreaterThan(0)
+      }
+    }
+  })
+
   it('points every highlight at a project that exists', () => {
     for (const item of highlights) {
       expect(projects.some((p) => p.slug === item.slug)).toBe(true)

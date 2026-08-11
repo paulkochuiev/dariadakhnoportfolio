@@ -25,8 +25,18 @@ export function ImageSlot({ image, className }: ImageSlotProps) {
     )
   }
 
+  // width/height give the browser an aspect ratio to reserve before the bytes
+  // land; CSS `height: auto` then scales it back to the column width.
   if (image.src) {
-    return <img className={classes} src={image.src} alt={image.label} />
+    return (
+      <img
+        className={classes}
+        src={image.src}
+        alt={image.label}
+        width={image.width}
+        height={image.height}
+      />
+    )
   }
 
   return (

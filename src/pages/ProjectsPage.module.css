@@ -20,14 +20,17 @@
   position: relative;
 }
 
-/* Placeholders have no proportions of their own and need one to exist. */
-.cover {
+/* Placeholders have no proportions of their own and need one to exist. Real
+   covers must be left out of it: any author `aspect-ratio` here — including
+   `auto` — outranks the width/height presentational hint, and without that hint
+   the image reserves no box at all until it loads, which reshuffles the whole
+   column. Their ratio comes from the intrinsic size in the data instead. */
+.cover:not(img) {
   aspect-ratio: 5 / 6;
 }
 
 img.cover {
   height: auto;
-  aspect-ratio: auto;
 }
 
 /* The resting cover sets the card height; this one fills it on hover, no fade.

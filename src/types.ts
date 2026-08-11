@@ -2,6 +2,10 @@
 export interface ImageRef {
   label: string
   src?: string
+  /** Intrinsic pixels. Set these wherever the layout has no height of its own —
+      they are what reserves the box before the file arrives. */
+  width?: number
+  height?: number
 }
 
 /** A hero hover-reveal tile. Geometry lives in Hero.module.css; only content is data. */
