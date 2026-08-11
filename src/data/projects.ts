@@ -187,6 +187,12 @@ export const projects: Project[] = [
 
 export const highlights: Highlight[] = [
   {
+    label: 'We People podcast opener',
+    src: '/wepeople/2.mp4',
+    slug: 'we-people',
+    ratio: '16 / 9',
+  },
+  {
     label: 'Borsch Market tote',
     src: '/borsch/8.jpg',
     slug: 'borsch-market',
@@ -206,12 +212,6 @@ export const highlights: Highlight[] = [
     slug: 'ai-agents',
     ratio: '16 / 9',
   },
-  {
-    label: 'We People podcast opener',
-    src: '/wepeople/2.mp4',
-    slug: 'we-people',
-    ratio: '16 / 9',
-  },
   // Slide 11 is letterboxed on black; this is the notebook spread lifted out of it.
   {
     label: 'VESK fragrance notebook',
@@ -219,14 +219,8 @@ export const highlights: Highlight[] = [
     slug: 'vesk',
     ratio: '1368 / 1021',
   },
-  // Halves of the conversation film, cut at its strongest scene change (20.6s)
+  // Half of the conversation film, cut at its strongest scene change (20.6s)
   // and running silent — sound belongs to the deck, not the mosaic.
-  {
-    label: 'AI agents meeting',
-    src: '/ai/agents-a.mp4',
-    slug: 'ai-agents',
-    ratio: '16 / 9',
-  },
   // Left panel of slide 10, cropped away from the laptop next to it.
   {
     label: 'We People headphones',
@@ -239,12 +233,6 @@ export const highlights: Highlight[] = [
     src: '/vesk/campaign-stones.webp',
     slug: 'vesk',
     ratio: '959 / 1284',
-  },
-  {
-    label: 'AI agents handover',
-    src: '/ai/agents-b.mp4',
-    slug: 'ai-agents',
-    ratio: '16 / 9',
   },
   // The title animation cuts between five backdrops; this is its plum frame.
   {
@@ -297,6 +285,12 @@ export const highlights: Highlight[] = [
     src: '/marketing/selzy-beyond-the-doll.webp',
     ratio: '2160 / 2160',
     note: 'Selzy — Barbie marketing feature',
+  },
+  {
+    label: 'AI agents handover',
+    src: '/ai/agents-b.mp4',
+    slug: 'ai-agents',
+    ratio: '16 / 9',
   },
   {
     label: 'Selzy subject line tip',
@@ -393,6 +387,12 @@ export const highlights: Highlight[] = [
     src: '/marketing/growe-talents-ai.webp',
     ratio: '2160 / 2700',
     note: 'Growe Talents — AI won’t replace you',
+  },
+  {
+    label: 'AI agents meeting',
+    src: '/ai/agents-a.mp4',
+    slug: 'ai-agents',
+    ratio: '16 / 9',
   },
   {
     label: 'Growe Talents hiring',
