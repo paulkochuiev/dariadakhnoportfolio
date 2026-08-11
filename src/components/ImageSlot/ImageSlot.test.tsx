@@ -1,5 +1,8 @@
-import { render, screen } from '@testing-library/react'
+import { fireEvent, render, screen } from '@testing-library/react'
 import { ImageSlot } from './ImageSlot'
+import styles from './ImageSlot.module.css'
+
+const cover = { label: 'VESK', src: '/vesk/9.webp', width: 1920, height: 1288 }
 
 describe('ImageSlot', () => {
   it('renders a real image when a src is provided', () => {
@@ -42,6 +45,45 @@ describe('ImageSlot', () => {
     const img = screen.getByRole('img', { name: 'Growe logo' })
     expect(img).not.toHaveAttribute('width')
     expect(img).not.toHaveAttribute('height')
+  })
+
+  it('shows the skeleton until the image arrives', () => {
+    render(<ImageSlot image={cover} />)
+
+    expect(screen.getByRole('img', { name: 'VESK' })).toHaveClass(styles.loading)
+  })
+
+  it('drops the skeleton once the image loads', () => {
+    render(<ImageSlot image={cover} />)
+
+    const img = screen.getByRole('img', { name: 'VESK' })
+    fireEvent.load(img)
+
+    expect(img).not.toHaveClass(styles.loading)
+  })
+
+  // A cached image can finish before React attaches onLoad, and that event
+  // never replays — without the mount check the skeleton would run forever.
+  it('does not strand the skeleton on an already-cached image', () => {
+    const complete = vi
+      .spyOn(HTMLImageElement.prototype, 'complete', 'get')
+      .mockReturnValue(true)
+
+    render(<ImageSlot image={cover} />)
+
+    expect(screen.getByRole('img', { name: 'VESK' })).not.toHaveClass(
+      styles.loading,
+    )
+    complete.mockRestore()
+  })
+
+  it('drops the skeleton when the image fails, leaving a plain box', () => {
+    render(<ImageSlot image={cover} />)
+
+    const img = screen.getByRole('img', { name: 'VESK' })
+    fireEvent.error(img)
+
+    expect(img).not.toHaveClass(styles.loading)
   })
 
   it('falls back to a labelled placeholder when there is no src', () => {
