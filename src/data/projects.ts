@@ -157,14 +157,14 @@ export const projects: Project[] = [
       { label: 'Video Production', hoverBg: '#2f9e6e' },
     ],
     cover: {
-      label: 'AI agents together',
-      src: '/ai/4.webp',
+      label: 'AI agents announcement',
+      src: '/ai/1.webp',
       width: 1920,
       height: 960,
     },
     coverHover: {
-      label: 'AI agents key visual',
-      src: '/ai/1.webp',
+      label: 'AI agents together',
+      src: '/ai/4.webp',
       width: 1920,
       height: 960,
     },
@@ -177,10 +177,10 @@ export const projects: Project[] = [
     ],
     // Still, both films, still — the two videos sit together in the middle.
     slots: [
-      { label: 'AI agents key visual', src: '/ai/4.webp' },
+      { label: 'AI agents announcement', src: '/ai/1.webp' },
       { label: 'AI agents reveal film', src: '/ai/2.mp4', sound: true },
       { label: 'AI agents in conversation', src: '/ai/3.mp4', sound: true },
-      { label: 'AI agents lockup', src: '/ai/1.webp' },
+      { label: 'AI agents together', src: '/ai/4.webp' },
     ],
   },
 ]
