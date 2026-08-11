@@ -5,7 +5,7 @@ export const profile: Profile = {
   name: 'daria dakhno',
 
   intro:
-    'Hi! I’m a senior brand & marketing designer with 7+ years of experience in brand identity, marketing design, and motion. I build complete visual systems — from concept to execution — including AI-produced video for brands across Europe and LATAM.',
+    'Hi! I’m a senior brand & marketing designer with 7+ years of experience in brand identity and marketing design, including AI-produced video for brands.',
 
   portrait: { label: 'Daria Dakhno', src: '/portrait.jpg' },
 

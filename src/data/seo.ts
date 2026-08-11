@@ -1,4 +1,6 @@
-export const SITE_URL = 'https://dariadakhno.com'
+// The apex 308-redirects to www, so www is the URL that actually answers 200 —
+// canonical has to name that one, not the redirect.
+export const SITE_URL = 'https://www.dariadakhno.com'
 
 export interface PageMeta {
   title: string
