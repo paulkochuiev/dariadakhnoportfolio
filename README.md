@@ -35,7 +35,7 @@ image is a one-line change in the relevant data file:
 ```
 
 Real assets so far: `public/portrait.jpg`, `public/growe-logo.png`,
-`public/Daria_Dakhno_Senior_Graphic_Marketing_Designer.pdf`.
+`public/Daria_Dakhno_Senior_Brand_Marketing_Designer.pdf`.
 
 The CV saves under its own filename, which the browser takes from the URL path —
 so renaming the file in `public/` changes what visitors get on disk.

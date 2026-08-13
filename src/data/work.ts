@@ -6,7 +6,7 @@ export const work: WorkPlace[] = [
     name: 'Growe',
     href: 'https://growe.com',
     blurb:
-      'Global creative and marketing agency. As senior graphic & marketing designer I work on brand strategy and visual communication across the product. (Jun 2024 — now)',
+      'Global creative and marketing agency. As senior graphic & marketing designer I led the full redesign of the HR brand for 1000+ employees — identity, design system, and multi-channel rollout. (Jun 2024 — now)',
     image: { label: 'Growe', src: '/growe-logo.svg' },
     logoBackground: '#ededed',
   },

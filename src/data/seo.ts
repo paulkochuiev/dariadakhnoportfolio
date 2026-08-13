@@ -21,7 +21,7 @@ export const seo: Record<'home' | 'projects', PageMeta> = {
   projects: {
     title: 'Projects — Daria Dakhno',
     description:
-      'Selected work — brand identity, packaging, and campaign design for VESK, FEM, Borsch Market, and We People.',
+      'Selected work — AI-produced video, brand identity, packaging, and campaign design for AI Agents, VESK, FEM, Borsch Market, and We People.',
     path: '/projects',
   },
 }

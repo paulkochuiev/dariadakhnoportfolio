@@ -20,6 +20,7 @@ export const profile: Profile = {
   whatIDo: [
     [
       'Brand & Identity',
+      'Art Direction',
       'Marketing Design',
       'Motion Graphics',
       'Commercial Illustration',
@@ -30,7 +31,7 @@ export const profile: Profile = {
 
   howIWork: [
     'I combine a strategic mindset with refined visual craft',
-    'I design across digital, print, and animated formats',
+    'I give structured art direction and set clear creative standards',
     'I localize and adapt identities for EU and LATAM markets',
     'I care about recognition, emotion, and measurable growth',
     'I move fast from campaigns to landing pages, social, and motion',

@@ -2,6 +2,45 @@ import type { Highlight, Project } from '../types'
 
 export const projects: Project[] = [
   {
+    slug: 'ai-agents',
+    coverRatio: '2 / 1',
+    title: 'AI Agents. Internal communications.',
+    titleLines: ['AI Agents.', 'Internal communications.'],
+    tags: [
+      { label: 'Research', hoverBg: '#1b6fb8' },
+      { label: 'Creative Concept', hoverBg: '#2f9e6e' },
+      { label: 'AI Character Design', hoverBg: '#5b46c9' },
+      { label: 'Art Direction', hoverBg: '#1b6fb8' },
+      { label: 'Video Production', hoverBg: '#2f9e6e' },
+    ],
+    cover: {
+      label: 'AI agents announcement',
+      src: '/ai/1.webp',
+      width: 1920,
+      height: 960,
+    },
+    coverHover: {
+      label: 'AI agents together',
+      src: '/ai/4.webp',
+      width: 1920,
+      height: 960,
+    },
+    about: [
+      'A pair of AI assistant characters for internal communications, built to make corporate content more engaging, recognizable, and emotionally expressive.',
+      'The project started with employee research. A survey mapped what people expected and responded to, and those findings shaped both personalities and the visual direction. A key goal was two contrasting characters, each carrying a different communication style.',
+      'The first is a female robot, composed and serious. Her identity draws on Mavka, a mystical figure from Ukrainian folklore tied to nature, reinterpreted through a futuristic lens — a sleek robotic build with botanical detail, green accents, and a calm, mysterious presence.',
+      'The second agent is her playful counterpart: friendly, expressive, approachable. Soft fluffy form, bright expressions, and exaggerated proportions carry the warmth.',
+      'The video content featuring both characters was produced alongside the design, keeping them legible as one AI universe while holding their personalities apart.',
+    ],
+    // Still, both films, still — the two videos sit together in the middle.
+    slots: [
+      { label: 'AI agents announcement', src: '/ai/1.webp' },
+      { label: 'AI agents reveal film', src: '/ai/2.mp4', sound: true },
+      { label: 'AI agents in conversation', src: '/ai/3.mp4', sound: true },
+      { label: 'AI agents together', src: '/ai/4.webp' },
+    ],
+  },
+  {
     slug: 'fem',
     coverRatio: '16 / 9',
     title: 'FEM. International leadership program.',
@@ -143,45 +182,6 @@ export const projects: Project[] = [
       label: `VESK slide ${i + 1}`,
       src: `/vesk/${i + 1}.webp`,
     })),
-  },
-  {
-    slug: 'ai-agents',
-    coverRatio: '2 / 1',
-    title: 'AI Agents. Internal communications.',
-    titleLines: ['AI Agents.', 'Internal communications.'],
-    tags: [
-      { label: 'Research', hoverBg: '#1b6fb8' },
-      { label: 'Creative Concept', hoverBg: '#2f9e6e' },
-      { label: 'AI Character Design', hoverBg: '#5b46c9' },
-      { label: 'Art Direction', hoverBg: '#1b6fb8' },
-      { label: 'Video Production', hoverBg: '#2f9e6e' },
-    ],
-    cover: {
-      label: 'AI agents announcement',
-      src: '/ai/1.webp',
-      width: 1920,
-      height: 960,
-    },
-    coverHover: {
-      label: 'AI agents together',
-      src: '/ai/4.webp',
-      width: 1920,
-      height: 960,
-    },
-    about: [
-      'A pair of AI assistant characters for internal communications, built to make corporate content more engaging, recognizable, and emotionally expressive.',
-      'The project started with employee research. A survey mapped what people expected and responded to, and those findings shaped both personalities and the visual direction. A key goal was two contrasting characters, each carrying a different communication style.',
-      'The first is a female robot, composed and serious. Her identity draws on Mavka, a mystical figure from Ukrainian folklore tied to nature, reinterpreted through a futuristic lens — a sleek robotic build with botanical detail, green accents, and a calm, mysterious presence.',
-      'The second agent is her playful counterpart: friendly, expressive, approachable. Soft fluffy form, bright expressions, and exaggerated proportions carry the warmth.',
-      'The video content featuring both characters was produced alongside the design, keeping them legible as one AI universe while holding their personalities apart.',
-    ],
-    // Still, both films, still — the two videos sit together in the middle.
-    slots: [
-      { label: 'AI agents announcement', src: '/ai/1.webp' },
-      { label: 'AI agents reveal film', src: '/ai/2.mp4', sound: true },
-      { label: 'AI agents in conversation', src: '/ai/3.mp4', sound: true },
-      { label: 'AI agents together', src: '/ai/4.webp' },
-    ],
   },
 ]
 
