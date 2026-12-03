@@ -608,10 +608,10 @@ export const moreHighlights: Highlight[] = [
     note: 'Growe — the many ways we celebrate Christmas',
   },
   {
-    label: 'Travel Blue post 1',
-    src: '/marketing/extra/travel-blue-1.jpg',
-    ratio: '1080 / 1350',
-    note: 'Travel Blue — your ticket to the world',
+    label: 'WeCare yoga mat',
+    src: '/marketing/extra/growe-yoga-mat.jpg',
+    ratio: '1000 / 1330',
+    note: 'Growe WeCare — yoga mat merch',
   },
   {
     label: 'Open Iceland 2026 banner',
@@ -734,10 +734,10 @@ export const moreHighlights: Highlight[] = [
     note: 'Travel Blue — where will your window seat take you',
   },
   {
-    label: 'WeCare yoga mat',
-    src: '/marketing/extra/growe-yoga-mat.jpg',
-    ratio: '1000 / 1330',
-    note: 'Growe WeCare — yoga mat merch',
+    label: 'Travel Blue post 1',
+    src: '/marketing/extra/travel-blue-1.jpg',
+    ratio: '1080 / 1350',
+    note: 'Travel Blue — your ticket to the world',
   },
   {
     label: 'Muse beauty slide 2',
