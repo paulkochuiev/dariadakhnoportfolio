@@ -86,7 +86,9 @@ describe('ProjectsPage', () => {
     render(<ProjectsPage />)
 
     for (const item of allHighlights.filter((h) => !h.slug)) {
-      const tile = screen.getByAltText(item.label)
+      const tile = item.src?.endsWith('.mp4')
+        ? screen.getByLabelText(item.label)
+        : screen.getByAltText(item.label)
       expect(tile.closest('button')).toBeNull()
     }
   })
