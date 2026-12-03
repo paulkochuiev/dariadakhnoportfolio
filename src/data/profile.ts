@@ -72,7 +72,7 @@ export const profile: Profile = {
     },
     {
       label: 'Download CV',
-      href: '/Daria_Dakhno_Senior_Brand_Marketing_Designer.pdf',
+      href: '/Daria_Dakhno_Senior_Brand_Designer.pdf',
       hoverBg: '#00c853',
       download: true,
     },

@@ -21,7 +21,7 @@ describe('Footer', () => {
     // The saved filename comes from the URL, so the path is the contract.
     expect(cv).toHaveAttribute(
       'href',
-      '/Daria_Dakhno_Senior_Brand_Marketing_Designer.pdf',
+      '/Daria_Dakhno_Senior_Brand_Designer.pdf',
     )
     expect(cv).toHaveAttribute('download')
   })

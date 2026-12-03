@@ -401,16 +401,16 @@ export const highlights: Highlight[] = [
     note: 'Growe Talents — AI won’t replace you',
   },
   {
-    label: 'AI agents meeting',
-    src: '/ai/agents-a.mp4',
-    slug: 'ai-agents',
-    ratio: '16 / 9',
-  },
-  {
     label: 'Growe workation crew',
     src: '/marketing/growe-workation-crew.jpg',
     ratio: '1200 / 600',
     note: 'Growe — meet the workation crew',
+  },
+  {
+    label: 'AI agents meeting',
+    src: '/ai/agents-a.mp4',
+    slug: 'ai-agents',
+    ratio: '16 / 9',
   },
   {
     label: 'Growe Talents hiring',
@@ -554,12 +554,6 @@ export const moreHighlights: Highlight[] = [
     note: 'Selzy — 10 copy tips webinar, PT-BR',
   },
   {
-    label: 'Growe merch shirt, green',
-    src: '/marketing/growe-merch-shirt-green.jpg',
-    ratio: '1000 / 1330',
-    note: 'Growe — Grow. Win. Repeat. shirt, green',
-  },
-  {
     label: 'Growe Talents hot list',
     src: '/marketing/growe-talents-hot-list.jpg',
     ratio: '1080 / 1350',
@@ -588,5 +582,11 @@ export const moreHighlights: Highlight[] = [
     src: '/marketing/call-power-slides.webp',
     ratio: '1920 / 1080',
     note: 'Call Power — brand slides',
+  },
+  {
+    label: 'Growe Talents SMM specialist badge',
+    src: '/marketing/growe-talents-smm-specialist.jpg',
+    ratio: '1080 / 1350',
+    note: 'Growe Talents — SMM specialist vacancy',
   },
 ]
