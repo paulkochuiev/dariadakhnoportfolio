@@ -37,12 +37,13 @@ export const work: WorkPlace[] = [
     logoBackground: '#ededed',
   },
   {
-    name: 'Ncase — Proove',
-    href: 'https://proove.com.ua',
+    name: 'Proove',
+    href: 'https://prooveglobal.com',
     blurb:
-      'Gadget accessories. Launched the Proove sub-brand: packaging, advertising, photoshoots, and sticker packs. (2020–2021)',
-    image: { label: 'Ncase — Proove', src: '/ncase-logo.svg' },
+      'Consumer electronics brand. Launched its packaging identity, still in use today, plus launch advertising, 50+ phone case illustrations, photoshoots, and sticker packs. (2020–2021)',
+    image: { label: 'Proove', src: '/proove-logo.svg' },
     logoBackground: '#ededed',
+    logoScale: 0.8,
   },
   {
     name: 'MIRS',

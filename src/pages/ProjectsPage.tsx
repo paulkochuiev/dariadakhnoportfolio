@@ -1,16 +1,67 @@
-import { useState, type CSSProperties } from 'react'
-import { highlights, projects } from '../data/projects'
+import {
+  useLayoutEffect,
+  useRef,
+  useState,
+  type CSSProperties,
+} from 'react'
+import { highlights, moreHighlights, projects } from '../data/projects'
 import { seo } from '../data/seo'
 import { useDocumentMeta } from '../hooks/useDocumentMeta'
-import type { Project } from '../types'
+import type { Highlight, Project } from '../types'
 import { ImageSlot } from '../components/ImageSlot/ImageSlot'
 import { Masonry } from '../components/Masonry/Masonry'
 import { ProjectOverlay } from '../components/ProjectOverlay/ProjectOverlay'
+import { columnCount, layoutMosaic, parseRatio } from './mosaicLayout'
 import styles from './ProjectsPage.module.css'
+
+/** Mirrors `.mosaic` in the stylesheet: clamp(150px, 21vw, 250px), 13px gap. */
+const MOSAIC_GAP = 13
+const mosaicColumnWidth = () =>
+  Math.min(250, Math.max(150, window.innerWidth * 0.21))
+
+/**
+ * Column groups for the mosaic. `highlights` keeps the arrangement CSS columns
+ * gave it; `moreHighlights` fills the shortest columns underneath it.
+ */
+function useMosaicColumns() {
+  const ref = useRef<HTMLElement>(null)
+  const [layout, setLayout] = useState<Highlight[][]>([
+    [...highlights, ...moreHighlights],
+  ])
+
+  useLayoutEffect(() => {
+    const el = ref.current
+    if (!el || typeof ResizeObserver === 'undefined') return
+
+    const all = [...highlights, ...moreHighlights]
+    const measure = () => {
+      const width = el.clientWidth
+      const count = columnCount(width, mosaicColumnWidth(), MOSAIC_GAP)
+      const column = (width - MOSAIC_GAP * (count - 1)) / count
+      const heightOf = (item: Highlight) => column / parseRatio(item.ratio)
+      const columns = layoutMosaic(
+        highlights.map(heightOf),
+        moreHighlights.map(heightOf),
+        count,
+        MOSAIC_GAP,
+      )
+      setLayout(columns.map((indices) => indices.map((i) => all[i])))
+    }
+
+    measure()
+    const observer = new ResizeObserver(measure)
+    observer.observe(el)
+    return () => observer.disconnect()
+  }, [])
+
+  return { ref, layout }
+}
 
 export function ProjectsPage() {
   const [openProject, setOpenProject] = useState<Project | null>(null)
   useDocumentMeta(seo.projects)
+
+  const mosaic = useMosaicColumns()
 
   const openBySlug = (slug: string) =>
     setOpenProject(projects.find((p) => p.slug === slug) ?? null)
@@ -69,31 +120,35 @@ export function ProjectsPage() {
 
       <hr className={styles.rule} />
 
-      <section className={styles.mosaic}>
-        {highlights.map((item) =>
-          item.slug ? (
-            <button
-              key={item.label}
-              type="button"
-              className={styles.mosaicItem}
-              style={{ aspectRatio: item.ratio }}
-              onClick={() => openBySlug(item.slug!)}
-            >
-              <ImageSlot image={item} className={styles.mosaicSlot} />
-            </button>
-          ) : (
-            // No case to open, so no button: the caption is all there is to
-            // give, and it stays in the DOM for anyone not using a mouse.
-            <figure
-              key={item.label}
-              className={styles.mosaicItem}
-              style={{ aspectRatio: item.ratio }}
-            >
-              <ImageSlot image={item} className={styles.mosaicSlot} />
-              <figcaption className={styles.note}>{item.note}</figcaption>
-            </figure>
-          ),
-        )}
+      <section ref={mosaic.ref} className={styles.mosaic}>
+        {mosaic.layout.map((column, i) => (
+          <div key={i} className={styles.mosaicColumn}>
+            {column.map((item) =>
+              item.slug ? (
+                <button
+                  key={item.label}
+                  type="button"
+                  className={styles.mosaicItem}
+                  style={{ aspectRatio: item.ratio }}
+                  onClick={() => openBySlug(item.slug!)}
+                >
+                  <ImageSlot image={item} className={styles.mosaicSlot} />
+                </button>
+              ) : (
+                // No case to open, so no button: the caption is all there is to
+                // give, and it stays in the DOM for anyone not using a mouse.
+                <figure
+                  key={item.label}
+                  className={styles.mosaicItem}
+                  style={{ aspectRatio: item.ratio }}
+                >
+                  <ImageSlot image={item} className={styles.mosaicSlot} />
+                  <figcaption className={styles.note}>{item.note}</figcaption>
+                </figure>
+              ),
+            )}
+          </div>
+        ))}
       </section>
 
       {openProject && (

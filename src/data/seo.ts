@@ -15,7 +15,7 @@ export const seo: Record<'home' | 'projects', PageMeta> = {
   home: {
     title: 'Daria Dakhno — Senior Brand & Marketing Designer',
     description:
-      'Senior brand & marketing designer, 7+ years. Brand identity, marketing design, motion, and AI-produced video for brands across Europe and LATAM.',
+      'Senior brand & marketing designer, 8+ years. Brand identity, marketing design, motion, and AI-produced video for brands across Europe and LATAM.',
     path: '/',
   },
   projects: {

@@ -5,7 +5,7 @@ export const profile: Profile = {
   name: 'daria dakhno',
 
   intro:
-    'Hi! I’m a senior brand & marketing designer with 7+ years of experience in brand identity and marketing design, including AI-produced video for brands.',
+    'Hi! I’m a senior brand & marketing designer with 8+ years of experience in brand identity and marketing design, including AI-produced video for brands.',
 
   portrait: { label: 'Daria Dakhno', src: '/portrait.jpg' },
 
@@ -41,7 +41,7 @@ export const profile: Profile = {
 
   personal: [
     { label: 'Based in Warsaw, Poland', marginTop: 9, marginLeft: 0 },
-    { label: '7+ years in design', marginTop: 24, marginLeft: -10 },
+    { label: '8+ years in design', marginTop: 24, marginLeft: -10 },
     { label: 'English: full professional', marginTop: 2, marginLeft: 24 },
     { label: 'Russian & Ukrainian: native', marginTop: 19, marginLeft: -18 },
     { label: 'Bachelor in Law', marginTop: 34, marginLeft: 10 },
@@ -65,8 +65,8 @@ export const profile: Profile = {
       hoverBg: '#00bcd4',
     },
     {
-      label: 'daria1dahno@gmail.com',
-      href: 'mailto:daria1dahno@gmail.com',
+      label: 'dariadakhno.contact@gmail.com',
+      href: 'mailto:dariadakhno.contact@gmail.com',
       hoverBg: '#ffd60a',
       hoverFg: '#000',
     },

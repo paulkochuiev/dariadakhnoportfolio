@@ -281,6 +281,12 @@ export const highlights: Highlight[] = [
     note: 'Selzy — Lisbon playlist',
   },
   {
+    label: 'VESK hand balm tube and box',
+    src: '/vesk/4.webp',
+    slug: 'vesk',
+    ratio: '1920 / 1104',
+  },
+  {
     label: 'Selzy Beyond the Doll',
     src: '/marketing/selzy-beyond-the-doll.webp',
     ratio: '2160 / 2160',
@@ -303,6 +309,12 @@ export const highlights: Highlight[] = [
     src: '/marketing/growe-talents-vacancies.webp',
     ratio: '2160 / 2700',
     note: 'Growe Talents — vacancies call',
+  },
+  {
+    label: 'Call Power cap',
+    src: '/marketing/call-power-cap.jpg',
+    ratio: '1600 / 900',
+    note: 'Call Power — merch cap',
   },
   {
     label: 'Selzy by the numbers',
@@ -335,6 +347,12 @@ export const highlights: Highlight[] = [
     note: 'Selzy — live B2B session, PT-BR',
   },
   {
+    label: 'Growe Leo Beauty discount',
+    src: '/marketing/growe-leo-beauty.jpg',
+    ratio: '1200 / 600',
+    note: 'Growe — partner perk: Leo Beauty',
+  },
+  {
     label: 'Selzy workshop poster',
     src: '/marketing/selzy-workshop-poster.webp',
     ratio: '2604 / 3682',
@@ -353,6 +371,12 @@ export const highlights: Highlight[] = [
     note: 'Selzy — small business guide',
   },
   {
+    label: 'Call Power tee',
+    src: '/marketing/call-power-tee.jpg',
+    ratio: '1600 / 900',
+    note: 'Call Power — merch tee',
+  },
+  {
     label: 'Selzy memes',
     src: '/marketing/selzy-memes.webp',
     ratio: '2160 / 2160',
@@ -363,18 +387,6 @@ export const highlights: Highlight[] = [
     src: '/marketing/selzy-subdomain-guide.webp',
     ratio: '2560 / 1440',
     note: 'Selzy — subdomain guide, PT-BR',
-  },
-  {
-    label: 'Call Power',
-    src: '/marketing/call-power-logo.webp',
-    ratio: '1920 / 1080',
-    note: 'Call Power — brand mark',
-  },
-  {
-    label: 'Call Power slides',
-    src: '/marketing/call-power-slides.webp',
-    ratio: '1920 / 1080',
-    note: 'Call Power — brand slides',
   },
   {
     label: 'Meet Growe People',
@@ -393,6 +405,12 @@ export const highlights: Highlight[] = [
     src: '/ai/agents-a.mp4',
     slug: 'ai-agents',
     ratio: '16 / 9',
+  },
+  {
+    label: 'Growe workation crew',
+    src: '/marketing/growe-workation-crew.jpg',
+    ratio: '1200 / 600',
+    note: 'Growe — meet the workation crew',
   },
   {
     label: 'Growe Talents hiring',
@@ -423,5 +441,152 @@ export const highlights: Highlight[] = [
     src: '/marketing/selzy-post-purchase.webp',
     ratio: '2560 / 1440',
     note: 'Selzy — post-purchase emails',
+  },
+]
+
+// Second batch: Selzy copywriting webinar set, Growe workations, merch and
+// internal comms, Growe Talents hiring, and Call Power merch. Brands are
+// interleaved so neighbouring tiles don't repeat the same look.
+// Kept as its own list and rendered as a second mosaic under the first: the
+// mosaic uses CSS columns, so appending to `highlights` would reflow every
+// column and reshuffle the tiles at the top.
+export const moreHighlights: Highlight[] = [
+  {
+    label: 'Growe Talents growth campaign',
+    src: '/marketing/growe-talents-growth-a.jpg',
+    ratio: '1080 / 1350',
+    note: 'Growe Talents — your growth starts here, I',
+  },
+  {
+    label: 'Growe Iceland workation',
+    src: '/marketing/growe-iceland.jpg',
+    ratio: '1200 / 600',
+    note: 'Growe — workation: Iceland in May',
+  },
+  {
+    label: 'Selzy copywriting webinar',
+    src: '/marketing/selzy-copywriting-secrets.jpg',
+    ratio: '1080 / 1350',
+    note: 'Selzy — copywriting webinar, PT-BR',
+  },
+  {
+    label: 'Growe merch hoodie',
+    src: '/marketing/growe-merch-hoodie.jpg',
+    ratio: '1000 / 1330',
+    note: 'Growe — merch hoodie',
+  },
+  {
+    label: 'Growe Talents weekly vacancy drop',
+    src: '/marketing/growe-talents-weekly-drop.jpg',
+    ratio: '1080 / 1350',
+    note: 'Growe Talents — weekly vacancy drop',
+  },
+  {
+    label: 'Growe Race marathon',
+    src: '/marketing/growe-race-marathon.jpg',
+    ratio: '1200 / 600',
+    note: 'Growe Race — run marathon 2026',
+  },
+  {
+    label: 'Growe Pitstop matcha',
+    src: '/marketing/growe-pitstop-matcha.jpg',
+    ratio: '1000 / 1330',
+    note: 'Growe Pitstop — matcha packaging',
+  },
+  {
+    label: 'Selzy copy strategies speaker',
+    src: '/marketing/selzy-copy-strategies-speaker.jpg',
+    ratio: '1080 / 1350',
+    note: 'Selzy — webinar speaker card, PT-BR',
+  },
+  {
+    label: 'Growe Madeira workation',
+    src: '/marketing/growe-madeira.jpg',
+    ratio: '1200 / 600',
+    note: 'Growe — workation: Madeira calling',
+  },
+  {
+    label: 'Growe merch shirt, blue',
+    src: '/marketing/growe-merch-shirt-blue.jpg',
+    ratio: '1000 / 1330',
+    note: 'Growe — Grow. Win. Repeat. shirt, blue',
+  },
+  {
+    label: 'Growe Talents CRM manager role',
+    src: '/marketing/growe-talents-crm-manager.jpg',
+    ratio: '1080 / 1350',
+    note: 'Growe Talents — Senior CRM Manager vacancy',
+  },
+  {
+    label: 'Growe leadership program',
+    src: '/marketing/growe-lets-grow.jpg',
+    ratio: '1600 / 900',
+    note: 'Growe — Let’s Grow! leadership program',
+  },
+  {
+    label: 'Selzy emails that sell',
+    src: '/marketing/selzy-emails-that-sell.jpg',
+    ratio: '1080 / 1350',
+    note: 'Selzy — emails that sell, PT-BR',
+  },
+  {
+    label: 'Growe AI agent contest',
+    src: '/marketing/growe-ai-agent-contest.jpg',
+    ratio: '1200 / 600',
+    note: 'Growe — AI agent contest, Slack post',
+  },
+  {
+    label: 'Growe Pitstop backpack',
+    src: '/marketing/growe-pitstop-backpack.jpg',
+    ratio: '1000 / 1330',
+    note: 'Growe Pitstop — merch backpack',
+  },
+  {
+    label: 'Growe Talents growth campaign, second model',
+    src: '/marketing/growe-talents-growth-b.jpg',
+    ratio: '1080 / 1350',
+    note: 'Growe Talents — your growth starts here, II',
+  },
+  {
+    label: 'Selzy 10 copy tips webinar',
+    src: '/marketing/selzy-10-copy-tips.jpg',
+    ratio: '1080 / 1350',
+    note: 'Selzy — 10 copy tips webinar, PT-BR',
+  },
+  {
+    label: 'Growe merch shirt, green',
+    src: '/marketing/growe-merch-shirt-green.jpg',
+    ratio: '1000 / 1330',
+    note: 'Growe — Grow. Win. Repeat. shirt, green',
+  },
+  {
+    label: 'Growe Talents hot list',
+    src: '/marketing/growe-talents-hot-list.jpg',
+    ratio: '1080 / 1350',
+    note: 'Growe Talents — Monday vacancies hot list',
+  },
+  {
+    label: 'Growe Independence Day',
+    src: '/marketing/growe-independence-day.jpg',
+    ratio: '1200 / 600',
+    note: 'Growe — Ukraine’s Independence Day',
+  },
+  {
+    label: 'Selzy webinar 15 minutes',
+    src: '/marketing/selzy-webinar-15-minutes.jpg',
+    ratio: '1200 / 800',
+    note: 'Selzy — webinar starts in 15 minutes, PT-BR',
+  },
+  {
+    label: 'Call Power',
+    src: '/marketing/call-power-logo.webp',
+    ratio: '1920 / 1080',
+    note: 'Call Power — brand mark',
+  },
+  {
+    label: 'Call Power slides',
+    src: '/marketing/call-power-slides.webp',
+    ratio: '1920 / 1080',
+    note: 'Call Power — brand slides',
   },
 ]

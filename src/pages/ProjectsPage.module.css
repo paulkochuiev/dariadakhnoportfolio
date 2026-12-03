@@ -96,10 +96,20 @@ img.cover {
   margin: clamp(46px, 6vw, 78px) 0 clamp(22px, 3vw, 32px);
 }
 
-/* Highlights pulled from the projects above; mixed crops keep the columns ragged. */
+/* Highlights pulled from the projects above; mixed crops keep the columns ragged.
+   Columns are dealt in JS (see mosaicLayout.ts): the first batch exactly as CSS
+   `columns: clamp(150px, 21vw, 250px)` balanced it, later batches into the
+   shortest column. Keep the width and gap in sync with MOSAIC_GAP and
+   mosaicColumnWidth in ProjectsPage.tsx. */
 .mosaic {
-  columns: clamp(150px, 21vw, 250px);
-  column-gap: 13px;
+  display: flex;
+  align-items: flex-start;
+  gap: 13px;
+}
+
+.mosaicColumn {
+  flex: 1 1 0;
+  min-width: 0;
 }
 
 .mosaicItem {

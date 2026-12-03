@@ -1,7 +1,10 @@
 import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { ProjectsPage } from './ProjectsPage'
-import { highlights, projects } from '../data/projects'
+import { highlights, moreHighlights, projects } from '../data/projects'
+
+// Both mosaic batches render on the page, so every check covers both.
+const allHighlights = [...highlights, ...moreHighlights]
 
 describe('ProjectsPage', () => {
   it('renders every featured project with its tags', () => {
@@ -20,7 +23,7 @@ describe('ProjectsPage', () => {
   it('renders every highlight', () => {
     render(<ProjectsPage />)
 
-    for (const item of highlights) {
+    for (const item of allHighlights) {
       // Stills carry the label as alt text, the animated one as an aria-label.
       expect(
         screen.queryByAltText(item.label) ??
@@ -41,7 +44,7 @@ describe('ProjectsPage', () => {
   it('opens the project a highlight belongs to', async () => {
     render(<ProjectsPage />)
 
-    const item = highlights.find((h) => h.slug === 'we-people')!
+    const item = allHighlights.find((h) => h.slug === 'we-people')!
     await userEvent.click(screen.getByLabelText(item.label))
 
     expect(
@@ -72,7 +75,7 @@ describe('ProjectsPage', () => {
   })
 
   it('points every case-backed highlight at a project that exists', () => {
-    for (const item of highlights.filter((h) => h.slug)) {
+    for (const item of allHighlights.filter((h) => h.slug)) {
       expect(projects.some((p) => p.slug === item.slug)).toBe(true)
     }
   })
@@ -82,7 +85,7 @@ describe('ProjectsPage', () => {
   it('leaves highlights with no case out of the click targets', () => {
     render(<ProjectsPage />)
 
-    for (const item of highlights.filter((h) => !h.slug)) {
+    for (const item of allHighlights.filter((h) => !h.slug)) {
       const tile = screen.getByAltText(item.label)
       expect(tile.closest('button')).toBeNull()
     }
@@ -91,7 +94,7 @@ describe('ProjectsPage', () => {
   it('captions those tiles so the work is still named', () => {
     render(<ProjectsPage />)
 
-    for (const item of highlights.filter((h) => !h.slug)) {
+    for (const item of allHighlights.filter((h) => !h.slug)) {
       expect(item.note, `${item.label} needs a note`).toBeTruthy()
       expect(screen.getByText(item.note!)).toBeInTheDocument()
     }
@@ -100,14 +103,14 @@ describe('ProjectsPage', () => {
   it('opens nothing when a caption-only tile is clicked', async () => {
     render(<ProjectsPage />)
 
-    const item = highlights.find((h) => !h.slug)!
+    const item = allHighlights.find((h) => !h.slug)!
     await userEvent.click(screen.getByAltText(item.label))
 
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument()
   })
 
   it('still gives every case-backed tile a working click', () => {
-    for (const item of highlights.filter((h) => h.slug)) {
+    for (const item of allHighlights.filter((h) => h.slug)) {
       expect(item.note, `${item.label} should not carry a note`).toBeUndefined()
     }
   })
