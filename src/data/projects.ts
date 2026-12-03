@@ -590,10 +590,10 @@ export const moreHighlights: Highlight[] = [
     note: 'Growe — employee onboarding',
   },
   {
-    label: 'Language school post: speak before you’re ready',
-    src: '/marketing/extra/lang-speak.jpg',
-    ratio: '1080 / 1350',
-    note: 'Language school — no one is born speaking fluently',
+    label: 'Growe end of summer video',
+    src: '/marketing/extra/growe-end-of-summer.mp4',
+    ratio: '1080 / 1638',
+    note: 'Growe — end of summer',
   },
   {
     label: 'Muse beauty slide 1',
@@ -668,10 +668,10 @@ export const moreHighlights: Highlight[] = [
     note: 'Growe — content creators wanted',
   },
   {
-    label: 'Growe end of summer video',
-    src: '/marketing/extra/growe-end-of-summer.mp4',
-    ratio: '1080 / 1638',
-    note: 'Growe — end of summer',
+    label: 'Language school post: speak before you’re ready',
+    src: '/marketing/extra/lang-speak.jpg',
+    ratio: '1080 / 1350',
+    note: 'Language school — no one is born speaking fluently',
   },
   {
     label: 'Growe merch post',
