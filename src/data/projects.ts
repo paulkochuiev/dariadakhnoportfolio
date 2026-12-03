@@ -596,12 +596,6 @@ export const moreHighlights: Highlight[] = [
     note: 'Language school — no one is born speaking fluently',
   },
   {
-    label: 'Growe Christmas greeting',
-    src: '/marketing/extra/growe-christmas-team.jpg',
-    ratio: '1080 / 1350',
-    note: 'Growe — Merry Christmas from the team',
-  },
-  {
     label: 'Muse beauty slide 1',
     src: '/marketing/extra/muse-1.jpg',
     ratio: '1920 / 1080',
@@ -756,5 +750,11 @@ export const moreHighlights: Highlight[] = [
     src: '/marketing/extra/growe-onboarding-2.jpg',
     ratio: '1080 / 1350',
     note: 'Growe — onboarding process, five steps',
+  },
+  {
+    label: 'Growe Christmas greeting',
+    src: '/marketing/extra/growe-christmas-team.jpg',
+    ratio: '1080 / 1350',
+    note: 'Growe — Merry Christmas from the team',
   },
 ]
